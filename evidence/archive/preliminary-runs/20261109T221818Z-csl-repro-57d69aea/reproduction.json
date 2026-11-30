@@ -1,0 +1,11 @@
+{
+  "prefix": "csl-repro-57d69aea",
+  "ports": [
+    55859,
+    53671,
+    38405
+  ],
+  "source_root": "<PROJECT_ROOT>",
+  "repeats": 5,
+  "created_utc": "20261109T221818Z"
+}

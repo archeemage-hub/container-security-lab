@@ -1,8 +1,8 @@
 services:
   server:
     image: "rancher/k3s:v1.37.1-k3s1@sha256:ca7f37d993d82ef0dcdcfecb2e0e2618ea541dbaffc620c8cedebe01a82acd0d"
-    container_name: csl-k3s
-    hostname: csl-k3s
+    container_name: ${CSL_PREFIX:-csl}-k3s
+    hostname: ${CSL_PREFIX:-csl}-k3s
     privileged: true
     mem_limit: "3g"
     cpus: 2
@@ -19,7 +19,7 @@ services:
     volumes:
       - "cluster-data:/var/lib/rancher/k3s"
     ports:
-      - "127.0.0.1:16443:6443"
+      - "127.0.0.1:${CSL_API_PORT:-16443}:6443"
     ulimits:
       nofile:
         soft: 65535

@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Учебный проект по безопасности Docker и Kubernetes. Сервис заметок и результаты 41 проверки.">
+  <meta name="description" content="Стенд Docker и Kubernetes: сервис заметок, 41 функциональная проверка и 65 парных сравнений защитных ограничений.">
   <title>Безопасность Docker и Kubernetes</title>
   <link rel="stylesheet" href="style.css">
-  <script src="data.js" defer></script>
+  <script src="data.js?v=1.2.0" defer></script>
   <script src="site-config.js" defer></script>
   <script src="model.js" defer></script>
-  <script src="demo.js" defer></script>
+  <script src="demo.js?v=1.2.0" defer></script>
 </head>
 <body>
   <header>
@@ -107,11 +107,24 @@
       </div>
       <p><a href="evidence.json" download>Скачать протокол и параметры процессов в JSON</a></p>
     </section>
+    <section aria-labelledby="research-title">
+      <h2 id="research-title">Дифференциальные проверки</h2>
+      <p>В редакции 1.2.0 выполнено 65 парных сравнений: 13 условий по пять повторений.
+        Во всех итоговых парах подтверждены ожидаемые различия поведения. Эти числа
+        описывают проверенные операции и не являются процентной оценкой безопасности.</p>
+      <p>Отдельная серия из 25 контрольных пар дала 15 случаев без эффекта для выбранной операции и 10 неопределённых результатов.</p>
+      <p>Пилотный запуск сохранён отдельно: 55 подтверждённых и 10 неопределённых пар.
+        Причины и корректировка диагностических сценариев описаны в протоколе.</p>
+      <p><a href="research.json">Итоговые наблюдения JSON</a> ·
+        <a href="research-pilot.json">Пилотный протокол JSON</a> ·
+        <a href="RESEARCH.md">Методика и ограничения</a> ·
+        <a href="controls.json">Контрольная серия JSON</a> ·
+        <a href="CONTROLS.md">План контрольной серии</a></p>
+    </section>
     <section aria-labelledby="reproduce-title">
       <h2 id="reproduce-title">Повторить опыт</h2>
       <p>Для запуска нужны Linux, Docker и Python. Подготовка описана в документации.</p>
-      <pre><code>python3 scripts/deploy.py
-python3 scripts/verify.py</code></pre>
+      <pre><code>python3 scripts/reproduce.py --repeats 5</code></pre>
     </section>
     <noscript><p>Для работы демонстрации включите JavaScript. Исходники и протокол доступны в репозитории проекта.</p></noscript>
   </main>

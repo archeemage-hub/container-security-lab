@@ -1,6 +1,6 @@
 services:
   store:
-    image: "container-security-lab:1.0"
+    image: "container-security-lab:1.1.0"
     pull_policy: never
     environment:
       APP_ROLE: store
@@ -32,7 +32,7 @@ services:
     cpus: 0.5
     pids_limit: 64
   gateway:
-    image: "container-security-lab:1.0"
+    image: "container-security-lab:1.1.0"
     pull_policy: never
     environment:
       APP_ROLE: gateway
@@ -52,7 +52,7 @@ services:
       timeout: "3s"
       retries: 15
     ports:
-      - "127.0.0.1:18080:8080"
+      - "127.0.0.1:${CSL_HARDENED_PORT:-18080}:8080"
     depends_on:
       store:
         condition: service_healthy

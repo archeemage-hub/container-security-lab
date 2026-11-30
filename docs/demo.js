@@ -215,7 +215,6 @@ find("environment-description").textContent = `Linux ${labEvidence.environment.k
 if (siteConfig.repository) {
   find("source-link").href = siteConfig.repository;
   find("source-link").hidden = false;
-  find("guide-link").href = siteConfig.repository + "/blob/main/docs/GUIDE.md";
 }
 renderConfiguration();
 renderEvidence();

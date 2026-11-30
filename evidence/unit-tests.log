@@ -1,0 +1,29 @@
+test_accepted_valid_pod_cannot_be_counted_as_blocked (test_control_evidence.ControlEvidenceTest.test_accepted_valid_pod_cannot_be_counted_as_blocked) ... ok
+test_actual_controls_include_ineffective_and_invalid_measurements (test_control_evidence.ControlEvidenceTest.test_actual_controls_include_ineffective_and_invalid_measurements) ... ok
+test_startup_failure_cannot_be_relabelled_as_security_effect (test_control_evidence.ControlEvidenceTest.test_startup_failure_cannot_be_relabelled_as_security_effect) ... ok
+test_unknown_suite_is_rejected (test_control_evidence.ControlEvidenceTest.test_unknown_suite_is_rejected) ... ok
+test_rejects_different_objects_in_admission_pair (test_evidence_sources.SourceConsistencyTest.test_rejects_different_objects_in_admission_pair) ... ok
+test_rejects_failed_application_control (test_evidence_sources.SourceConsistencyTest.test_rejects_failed_application_control) ... ok
+test_rejects_forged_identity (test_evidence_sources.SourceConsistencyTest.test_rejects_forged_identity) ... ok
+test_rejects_forged_rbac_answer (test_evidence_sources.SourceConsistencyTest.test_rejects_forged_rbac_answer) ... ok
+test_rejects_invalid_api_object_counted_as_policy_rejection (test_evidence_sources.SourceConsistencyTest.test_rejects_invalid_api_object_counted_as_policy_rejection) ... ok
+test_rejects_missing_stable_network_samples (test_evidence_sources.SourceConsistencyTest.test_rejects_missing_stable_network_samples) ... ok
+test_rejects_wrong_errno_with_unchanged_success_flags (test_evidence_sources.SourceConsistencyTest.test_rejects_wrong_errno_with_unchanged_success_flags) ... ok
+test_requires_positive_admission_control (test_evidence_sources.SourceConsistencyTest.test_requires_positive_admission_control) ... ok
+test_nonconsecutive_successes_do_not_establish_readiness (test_readiness.ReadinessTest.test_nonconsecutive_successes_do_not_establish_readiness) ... ok
+test_permanent_failure_stops_with_observations (test_readiness.ReadinessTest.test_permanent_failure_stops_with_observations) ... ok
+test_temporary_dns_failure_is_retained_before_three_successes (test_readiness.ReadinessTest.test_temporary_dns_failure_is_retained_before_three_successes) ... ok
+test_completed_run_has_all_prespecified_pairs (test_research.EvidenceArchiveTest.test_completed_run_has_all_prespecified_pairs) ... ok
+test_rejects_a_forged_success (test_research.EvidenceArchiveTest.test_rejects_a_forged_success) ... ok
+test_rejects_a_missing_repetition (test_research.EvidenceArchiveTest.test_rejects_a_missing_repetition) ... ok
+test_rejects_partial_run_marked_with_a_success_summary (test_research.EvidenceArchiveTest.test_rejects_partial_run_marked_with_a_success_summary) ... ok
+test_connection_refused_is_not_a_timeout (test_research.EvidenceRulesTest.test_connection_refused_is_not_a_timeout) ... ok
+test_failed_positive_control_is_inconclusive (test_research.EvidenceRulesTest.test_failed_positive_control_is_inconclusive) ... ok
+test_http_rejection_is_still_network_reachability (test_research.EvidenceRulesTest.test_http_rejection_is_still_network_reachability) ... ok
+test_missing_controlled_measurement_is_inconclusive (test_research.EvidenceRulesTest.test_missing_controlled_measurement_is_inconclusive) ... ok
+test_restriction_must_change_observed_behavior (test_research.EvidenceRulesTest.test_restriction_must_change_observed_behavior) ... ok
+
+----------------------------------------------------------------------
+Ran 24 tests in 0.034s
+
+OK

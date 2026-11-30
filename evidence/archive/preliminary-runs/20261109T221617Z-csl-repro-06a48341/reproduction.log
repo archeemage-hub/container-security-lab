@@ -1,0 +1,219 @@
+Fresh run directory: <PROJECT_ROOT>
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 348B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/python:3.12.11-slim-bookworm@sha256:519591d6871b7bc437060736b9f7456b8731f1499a57e22e6c285135ae657bf7
+#2 DONE 0.0s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 150B done
+#3 DONE 0.0s
+
+#4 [1/4] FROM docker.io/library/python:3.12.11-slim-bookworm@sha256:519591d6871b7bc437060736b9f7456b8731f1499a57e22e6c285135ae657bf7
+#4 resolve docker.io/library/python:3.12.11-slim-bookworm@sha256:519591d6871b7bc437060736b9f7456b8731f1499a57e22e6c285135ae657bf7 0.0s done
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 7.07kB done
+#5 DONE 0.0s
+
+#6 [3/4] COPY --chown=10001:10001 app/ /app/
+#6 CACHED
+
+#7 [2/4] WORKDIR /app
+#7 CACHED
+
+#8 [4/4] RUN mkdir -p /data && chown 10001:10001 /data
+#8 CACHED
+
+#9 exporting to image
+#9 exporting layers done
+#9 exporting manifest sha256:6f39395a457346465ff5b4bca93a53b164f1ab99e2739803d627e8762fdc4ab7 done
+#9 exporting config sha256:dd62acf75876efb40df4749dcaa4c7fe9b329dd154471caeff4ccee348dea42a done
+#9 exporting attestation manifest sha256:cdfc6ffb5326702d58037b3df4f625b0cddd008e369c7b668fa13b45705a7f11 0.0s done
+#9 exporting manifest list sha256:e95547a1e32628b7fdaa9d2ccea009520034f99b018544e7f58e96f66f161cd7
+#9 exporting manifest list sha256:e95547a1e32628b7fdaa9d2ccea009520034f99b018544e7f58e96f66f161cd7 done
+#9 naming to docker.io/library/container-security-lab:1.1.0 done
+#9 unpacking to docker.io/library/container-security-lab:1.1.0 done
+#9 DONE 0.0s
+ Network csl-repro-06a48341-baseline_backend Creating 
+ Network csl-repro-06a48341-baseline_backend Created 
+ Network csl-repro-06a48341-baseline_edge Creating 
+ Network csl-repro-06a48341-baseline_edge Created 
+ Volume csl-repro-06a48341-baseline_notes Creating 
+ Volume csl-repro-06a48341-baseline_notes Created 
+ Container csl-repro-06a48341-baseline-store-1 Creating 
+ Container csl-repro-06a48341-baseline-store-1 Created 
+ Container csl-repro-06a48341-baseline-gateway-1 Creating 
+ Container csl-repro-06a48341-baseline-gateway-1 Created 
+ Container csl-repro-06a48341-baseline-store-1 Starting 
+ Container csl-repro-06a48341-baseline-store-1 Started 
+ Container csl-repro-06a48341-baseline-store-1 Waiting 
+ Container csl-repro-06a48341-baseline-store-1 Healthy 
+ Container csl-repro-06a48341-baseline-gateway-1 Starting 
+ Container csl-repro-06a48341-baseline-gateway-1 Started 
+ Container csl-repro-06a48341-baseline-store-1 Waiting 
+ Container csl-repro-06a48341-baseline-gateway-1 Waiting 
+ Container csl-repro-06a48341-baseline-store-1 Healthy 
+ Container csl-repro-06a48341-baseline-gateway-1 Healthy 
+ Network csl-repro-06a48341-hardened_edge Creating 
+ Network csl-repro-06a48341-hardened_edge Created 
+ Network csl-repro-06a48341-hardened_backend Creating 
+ Network csl-repro-06a48341-hardened_backend Created 
+ Volume csl-repro-06a48341-hardened_notes Creating 
+ Volume csl-repro-06a48341-hardened_notes Created 
+ Container csl-repro-06a48341-hardened-store-1 Creating 
+ Container csl-repro-06a48341-hardened-store-1 Created 
+ Container csl-repro-06a48341-hardened-gateway-1 Creating 
+ Container csl-repro-06a48341-hardened-gateway-1 Created 
+ Container csl-repro-06a48341-hardened-store-1 Starting 
+ Container csl-repro-06a48341-hardened-store-1 Started 
+ Container csl-repro-06a48341-hardened-store-1 Waiting 
+ Container csl-repro-06a48341-hardened-store-1 Healthy 
+ Container csl-repro-06a48341-hardened-gateway-1 Starting 
+ Container csl-repro-06a48341-hardened-gateway-1 Started 
+ Container csl-repro-06a48341-hardened-gateway-1 Waiting 
+ Container csl-repro-06a48341-hardened-store-1 Waiting 
+ Container csl-repro-06a48341-hardened-store-1 Healthy 
+ Container csl-repro-06a48341-hardened-gateway-1 Healthy 
+ Network csl-repro-06a48341-cluster_default Creating 
+ Network csl-repro-06a48341-cluster_default Created 
+ Volume csl-repro-06a48341-cluster_cluster-data Creating 
+ Volume csl-repro-06a48341-cluster_cluster-data Created 
+ Container csl-repro-06a48341-k3s Creating 
+ Container csl-repro-06a48341-k3s Created 
+ Container csl-repro-06a48341-k3s Starting 
+ Container csl-repro-06a48341-k3s Started 
+docker.io/library/container security lab	saved	
+application/vnd.oci.image.index.v1+json sha256:e95547a1e32628b7fdaa9d2ccea009520034f99b018544e7f58e96f66f161cd7
+Importing	elapsed: 1.5 s	total:   0.0 B	(0.0 B/s)	
+namespace/article-baseline created
+serviceaccount/notes-app created
+deployment.apps/store created
+service/store created
+deployment.apps/gateway created
+service/gateway created
+secret/backend-token serverside-applied
+deployment.apps/store restarted
+deployment.apps/gateway restarted
+pod/outsider created
+pod/reader created
+Waiting for deployment spec update to be observed...
+Waiting for deployment spec update to be observed...
+Waiting for deployment "store" rollout to finish: 0 out of 1 new replicas have been updated...
+Waiting for deployment "store" rollout to finish: 0 of 1 updated replicas are available...
+deployment "store" successfully rolled out
+deployment "gateway" successfully rolled out
+pod/outsider condition met
+pod/reader condition met
+namespace/article-secure created
+serviceaccount/notes-app created
+deployment.apps/store created
+service/store created
+deployment.apps/gateway created
+service/gateway created
+networkpolicy.networking.k8s.io/default-deny created
+networkpolicy.networking.k8s.io/allow-dns created
+networkpolicy.networking.k8s.io/gateway-to-store created
+networkpolicy.networking.k8s.io/store-from-gateway created
+networkpolicy.networking.k8s.io/gateway-from-reader created
+networkpolicy.networking.k8s.io/reader-to-gateway created
+serviceaccount/notes-observer created
+role.rbac.authorization.k8s.io/observe-pods created
+rolebinding.rbac.authorization.k8s.io/observer created
+secret/backend-token serverside-applied
+deployment.apps/store restarted
+deployment.apps/gateway restarted
+pod/outsider created
+pod/reader created
+Waiting for deployment "store" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "store" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "store" rollout to finish: 1 old replicas are pending termination...
+deployment "store" successfully rolled out
+deployment "gateway" successfully rolled out
+pod/outsider condition met
+pod/reader condition met
+Both profiles are ready. Run scripts/verify.py to reproduce the checks.
+PASS Docker baseline Process identity
+PASS Docker baseline Root filesystem write
+PASS Docker baseline Application data write
+PASS Docker baseline Temporary directory write
+PASS Docker baseline Seccomp filtering active
+PASS Docker baseline No Docker socket in application
+PASS Docker baseline Create and read a note
+PASS Docker baseline Backend authentication
+PASS Docker hardened Process identity
+PASS Docker hardened Root filesystem write
+PASS Docker hardened Application data write
+PASS Docker hardened Temporary directory write
+PASS Docker hardened Capabilities removed
+PASS Docker hardened Privilege escalation blocked
+PASS Docker hardened Seccomp filtering active
+PASS Docker hardened No Docker socket in application
+PASS Docker hardened Create and read a note
+PASS Docker hardened Backend authentication
+PASS Image Runtime token absent from image filesystem
+PASS Kubernetes baseline Process identity
+PASS Kubernetes baseline Root filesystem write
+PASS Kubernetes baseline Writable data and temporary volumes
+PASS Kubernetes baseline ServiceAccount token mount
+PASS Kubernetes baseline Unrelated Pod to backend
+FAIL Kubernetes baseline Allowed reader to gateway to backend
+PASS Kubernetes hardened Process identity
+PASS Kubernetes hardened Root filesystem write
+PASS Kubernetes hardened Writable data and temporary volumes
+PASS Kubernetes hardened ServiceAccount token mount
+PASS Kubernetes hardened Capabilities removed
+PASS Kubernetes hardened Privilege escalation blocked
+PASS Kubernetes hardened Seccomp filtering active
+PASS Kubernetes hardened Unrelated Pod to backend
+PASS Kubernetes hardened Allowed reader to gateway to backend
+PASS Kubernetes hardened RBAC notes-app lists secrets
+PASS Kubernetes hardened RBAC notes-app lists pods
+PASS Kubernetes hardened RBAC notes-observer lists secrets
+PASS Kubernetes hardened RBAC notes-observer lists pods
+PASS Kubernetes hardened Privileged root Pod rejected before launch
+PASS Kubernetes hardened Secret encrypted in cluster datastore
+PASS Logging Structured logs contain no runtime token
+Passed 40 of 41 checks.
+ Container csl-repro-06a48341-baseline-gateway-1 Stopping 
+ Container csl-repro-06a48341-baseline-gateway-1 Stopped 
+ Container csl-repro-06a48341-baseline-gateway-1 Removing 
+ Container csl-repro-06a48341-baseline-gateway-1 Removed 
+ Container csl-repro-06a48341-baseline-store-1 Stopping 
+ Container csl-repro-06a48341-baseline-store-1 Stopped 
+ Container csl-repro-06a48341-baseline-store-1 Removing 
+ Container csl-repro-06a48341-baseline-store-1 Removed 
+ Network csl-repro-06a48341-baseline_backend Removing 
+ Network csl-repro-06a48341-baseline_edge Removing 
+ Network csl-repro-06a48341-baseline_edge Removed 
+ Network csl-repro-06a48341-baseline_backend Removed 
+ Container csl-repro-06a48341-hardened-gateway-1 Stopping 
+ Container csl-repro-06a48341-hardened-gateway-1 Stopped 
+ Container csl-repro-06a48341-hardened-gateway-1 Removing 
+ Container csl-repro-06a48341-hardened-gateway-1 Removed 
+ Container csl-repro-06a48341-hardened-store-1 Stopping 
+ Container csl-repro-06a48341-hardened-store-1 Stopped 
+ Container csl-repro-06a48341-hardened-store-1 Removing 
+ Container csl-repro-06a48341-hardened-store-1 Removed 
+ Network csl-repro-06a48341-hardened_backend Removing 
+ Network csl-repro-06a48341-hardened_edge Removing 
+ Network csl-repro-06a48341-hardened_edge Removed 
+ Network csl-repro-06a48341-hardened_backend Removed 
+ Container csl-repro-06a48341-k3s Stopping 
+ Container csl-repro-06a48341-k3s Stopped 
+ Container csl-repro-06a48341-k3s Removing 
+ Container csl-repro-06a48341-k3s Removed 
+ Network csl-repro-06a48341-cluster_default Removing 
+ Network csl-repro-06a48341-cluster_default Removed 
+Traceback (most recent call last):
+  File "<PROJECT_ROOT>/scripts/reproduce.py", line 60, in <module>
+    main()
+  File "<PROJECT_ROOT>/scripts/reproduce.py", line 52, in main
+    subprocess.run(command, cwd=destination, env=environment, check=True)
+  File "<PYTHON_RUNTIME>/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['<PYTHON_RUNTIME>/bin/python3', 'scripts/verify.py']' returned non-zero exit status 1.

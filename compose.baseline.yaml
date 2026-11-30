@@ -1,6 +1,6 @@
 services:
   store:
-    image: "container-security-lab:1.0"
+    image: "container-security-lab:1.1.0"
     pull_policy: never
     environment:
       APP_ROLE: store
@@ -22,7 +22,7 @@ services:
       - "notes:/data"
     user: "0:0"
   gateway:
-    image: "container-security-lab:1.0"
+    image: "container-security-lab:1.1.0"
     pull_policy: never
     environment:
       APP_ROLE: gateway
@@ -42,7 +42,7 @@ services:
       timeout: "3s"
       retries: 15
     ports:
-      - "127.0.0.1:18081:8080"
+      - "127.0.0.1:${CSL_BASELINE_PORT:-18081}:8080"
     depends_on:
       store:
         condition: service_healthy

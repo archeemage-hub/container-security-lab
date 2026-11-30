@@ -7,7 +7,7 @@ spec:
   serviceAccountName: notes-app
   containers:
     - name: probe
-      image: "container-security-lab:1.0"
+      image: "container-security-lab:1.1.0"
       imagePullPolicy: Never
       securityContext:
         allowPrivilegeEscalation: false

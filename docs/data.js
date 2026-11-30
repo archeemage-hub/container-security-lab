@@ -1,5 +1,5 @@
 const labEvidence = {
-  "version": "1.0.2",
+  "version": "1.2.1",
   "results": {
     "passed": 41,
     "total": 41,
@@ -494,8 +494,8 @@ const labEvidence = {
     }
   },
   "environment": {
-    "timestamp_utc": "2026-10-12T17:17:15.994511+00:00",
-    "kernel": "6.17.0-14-generic",
+    "timestamp_utc": "2026-11-09T22:28:56.840023+00:00",
+    "kernel": "7.0.0-38-generic",
     "docker": "29.4.1",
     "kubernetes": "v1.37.1+k3s1"
   }

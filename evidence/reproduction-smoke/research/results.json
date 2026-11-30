@@ -1,0 +1,1468 @@
+{
+  "schema_version": 1,
+  "metadata": {
+    "started_utc": "2026-11-09T21:20:21.614522+00:00",
+    "completed": true,
+    "repeats": 1,
+    "platform": "Linux-7.0.0-38-generic-x86_64-with-glibc2.39",
+    "kernel": "7.0.0-38-generic",
+    "prefix": "csl-repro-6bf6ad83",
+    "design": "paired deterministic interventions; alternating Docker order; one node; sequential trials",
+    "app_image": "container-security-lab:1.1.0",
+    "application_image_id": "sha256:307b8e1ed663204caadc7b92cd66b3df4666a55bd5db65c615312522ab1dbe8a",
+    "local_protocol": "experiments/PROTOCOL.md",
+    "protocol_sha256": "eb9c14d57561fb7c5715894e02df165e54ce66a9dcafabb79193c3b5e8ae49b9",
+    "research_script_sha256": "f72e972231c391608cdf84a288f9a797595c2fbbbeb568e8a2d3c9a645d86a63",
+    "docker_only": false,
+    "diagnostic_image": {
+      "compiler": "cc (Ubuntu 13.3.0-6ubuntu2~24.04) 13.3.0",
+      "compiler_command": [
+        "cc",
+        "-static",
+        "-O2",
+        "-Wl,--build-id=none",
+        "<PROJECT_ROOT>/experiments/identity.c",
+        "-o",
+        "<PROJECT_ROOT>/.runtime/research/build/identity"
+      ],
+      "helper_sha256": "79d077ff9c86ac19be1ee2d0df7c572ebfa897345d11bc1e7dd72f181fa1e48f",
+      "image_id": "sha256:92aa3e22edbabc62dd95ec427febe6788fd69c1d9e30f17cac5caf1337a3852b"
+    },
+    "finished_utc": "2026-11-09T21:20:38.517030+00:00"
+  },
+  "pairs": [
+    {
+      "id": 1,
+      "factor": "docker_non_root",
+      "repeat": 1,
+      "timestamp_utc": "2026-11-09T21:20:23.269913+00:00",
+      "reference": {
+        "uid": 0,
+        "gid": 0,
+        "operation": "rootfs",
+        "allowed": true,
+        "details": "created and removed",
+        "started_utc": "2026-11-09T21:20:22.009797+00:00",
+        "command": [
+          "docker",
+          "run",
+          "--rm",
+          "--name",
+          "csl-repro-6bf6ad83-research-non-root-1-reference",
+          "--network",
+          "none",
+          "--memory",
+          "64m",
+          "--cpus",
+          "0.25",
+          "--pids-limit",
+          "32",
+          "--user",
+          "0:0",
+          "--entrypoint",
+          "python",
+          "container-security-lab-probe:1.1.0",
+          "/research/probe.py",
+          "rootfs"
+        ]
+      },
+      "controlled": {
+        "uid": 10001,
+        "gid": 10001,
+        "operation": "rootfs",
+        "allowed": false,
+        "errno": 13,
+        "error": "Permission denied",
+        "started_utc": "2026-11-09T21:20:22.564794+00:00",
+        "command": [
+          "docker",
+          "run",
+          "--rm",
+          "--name",
+          "csl-repro-6bf6ad83-research-non-root-1-controlled",
+          "--network",
+          "none",
+          "--memory",
+          "64m",
+          "--cpus",
+          "0.25",
+          "--pids-limit",
+          "32",
+          "--user",
+          "10001:10001",
+          "--entrypoint",
+          "python",
+          "container-security-lab-probe:1.1.0",
+          "/research/probe.py",
+          "rootfs"
+        ]
+      },
+      "verdict": "confirmed",
+      "order": [
+        "reference",
+        "controlled"
+      ],
+      "scope": "one Docker runtime option; custom seccomp is not RuntimeDefault"
+    },
+    {
+      "id": 2,
+      "factor": "docker_read_only_rootfs",
+      "repeat": 1,
+      "timestamp_utc": "2026-11-09T21:20:24.622306+00:00",
+      "reference": {
+        "uid": 0,
+        "gid": 0,
+        "operation": "rootfs",
+        "allowed": true,
+        "details": "created and removed",
+        "started_utc": "2026-11-09T21:20:23.270380+00:00",
+        "command": [
+          "docker",
+          "run",
+          "--rm",
+          "--name",
+          "csl-repro-6bf6ad83-research-read-only-rootfs-1-reference",
+          "--network",
+          "none",
+          "--memory",
+          "64m",
+          "--cpus",
+          "0.25",
+          "--pids-limit",
+          "32",
+          "--user",
+          "0:0",
+          "--entrypoint",
+          "python",
+          "container-security-lab-probe:1.1.0",
+          "/research/probe.py",
+          "rootfs"
+        ]
+      },
+      "controlled": {
+        "uid": 0,
+        "gid": 0,
+        "operation": "rootfs",
+        "allowed": false,
+        "errno": 30,
+        "error": "Read-only file system",
+        "started_utc": "2026-11-09T21:20:23.965818+00:00",
+        "command": [
+          "docker",
+          "run",
+          "--rm",
+          "--name",
+          "csl-repro-6bf6ad83-research-read-only-rootfs-1-controlled",
+          "--network",
+          "none",
+          "--memory",
+          "64m",
+          "--cpus",
+          "0.25",
+          "--pids-limit",
+          "32",
+          "--user",
+          "0:0",
+          "--read-only",
+          "--entrypoint",
+          "python",
+          "container-security-lab-probe:1.1.0",
+          "/research/probe.py",
+          "rootfs"
+        ]
+      },
+      "verdict": "confirmed",
+      "order": [
+        "reference",
+        "controlled"
+      ],
+      "scope": "one Docker runtime option; custom seccomp is not RuntimeDefault"
+    },
+    {
+      "id": 3,
+      "factor": "docker_drop_capabilities",
+      "repeat": 1,
+      "timestamp_utc": "2026-11-09T21:20:25.980380+00:00",
+      "reference": {
+        "uid": 0,
+        "gid": 0,
+        "operation": "raw_socket",
+        "allowed": true,
+        "details": "opened and closed; no packets sent",
+        "started_utc": "2026-11-09T21:20:24.622764+00:00",
+        "command": [
+          "docker",
+          "run",
+          "--rm",
+          "--name",
+          "csl-repro-6bf6ad83-research-drop-capabilities-1-reference",
+          "--network",
+          "none",
+          "--memory",
+          "64m",
+          "--cpus",
+          "0.25",
+          "--pids-limit",
+          "32",
+          "--user",
+          "0:0",
+          "--entrypoint",
+          "python",
+          "container-security-lab-probe:1.1.0",
+          "/research/probe.py",
+          "raw_socket"
+        ]
+      },
+      "controlled": {
+        "uid": 0,
+        "gid": 0,
+        "operation": "raw_socket",
+        "allowed": false,
+        "errno": 1,
+        "error": "Operation not permitted",
+        "started_utc": "2026-11-09T21:20:25.265450+00:00",
+        "command": [
+          "docker",
+          "run",
+          "--rm",
+          "--name",
+          "csl-repro-6bf6ad83-research-drop-capabilities-1-controlled",
+          "--network",
+          "none",
+          "--memory",
+          "64m",
+          "--cpus",
+          "0.25",
+          "--pids-limit",
+          "32",
+          "--user",
+          "0:0",
+          "--cap-drop",
+          "ALL",
+          "--entrypoint",
+          "python",
+          "container-security-lab-probe:1.1.0",
+          "/research/probe.py",
+          "raw_socket"
+        ]
+      },
+      "verdict": "confirmed",
+      "order": [
+        "reference",
+        "controlled"
+      ],
+      "scope": "one Docker runtime option; custom seccomp is not RuntimeDefault"
+    },
+    {
+      "id": 4,
+      "factor": "docker_no_new_privileges",
+      "repeat": 1,
+      "timestamp_utc": "2026-11-09T21:20:26.514838+00:00",
+      "reference": {
+        "ruid": 10001,
+        "euid": 0,
+        "allowed": true,
+        "started_utc": "2026-11-09T21:20:25.980910+00:00",
+        "command": [
+          "docker",
+          "run",
+          "--rm",
+          "--name",
+          "csl-repro-6bf6ad83-research-no-new-privileges-1-reference",
+          "--network",
+          "none",
+          "--memory",
+          "64m",
+          "--cpus",
+          "0.25",
+          "--pids-limit",
+          "32",
+          "--user",
+          "10001:10001",
+          "--entrypoint",
+          "/research/identity",
+          "container-security-lab-probe:1.1.0"
+        ]
+      },
+      "controlled": {
+        "ruid": 10001,
+        "euid": 10001,
+        "allowed": false,
+        "started_utc": "2026-11-09T21:20:26.276641+00:00",
+        "command": [
+          "docker",
+          "run",
+          "--rm",
+          "--name",
+          "csl-repro-6bf6ad83-research-no-new-privileges-1-controlled",
+          "--network",
+          "none",
+          "--memory",
+          "64m",
+          "--cpus",
+          "0.25",
+          "--pids-limit",
+          "32",
+          "--user",
+          "10001:10001",
+          "--security-opt",
+          "no-new-privileges=true",
+          "--entrypoint",
+          "/research/identity",
+          "container-security-lab-probe:1.1.0"
+        ]
+      },
+      "verdict": "confirmed",
+      "order": [
+        "reference",
+        "controlled"
+      ],
+      "scope": "one Docker runtime option; custom seccomp is not RuntimeDefault"
+    },
+    {
+      "id": 5,
+      "factor": "docker_seccomp_custom",
+      "repeat": 1,
+      "timestamp_utc": "2026-11-09T21:20:27.907028+00:00",
+      "reference": {
+        "uid": 0,
+        "gid": 0,
+        "operation": "getpgid",
+        "allowed": true,
+        "details": 1,
+        "started_utc": "2026-11-09T21:20:26.515400+00:00",
+        "command": [
+          "docker",
+          "run",
+          "--rm",
+          "--name",
+          "csl-repro-6bf6ad83-research-seccomp-custom-1-reference",
+          "--network",
+          "none",
+          "--memory",
+          "64m",
+          "--cpus",
+          "0.25",
+          "--pids-limit",
+          "32",
+          "--user",
+          "0:0",
+          "--entrypoint",
+          "python",
+          "container-security-lab-probe:1.1.0",
+          "/research/probe.py",
+          "getpgid"
+        ]
+      },
+      "controlled": {
+        "uid": 0,
+        "gid": 0,
+        "operation": "getpgid",
+        "allowed": false,
+        "errno": 1,
+        "error": "Operation not permitted",
+        "started_utc": "2026-11-09T21:20:27.221358+00:00",
+        "command": [
+          "docker",
+          "run",
+          "--rm",
+          "--name",
+          "csl-repro-6bf6ad83-research-seccomp-custom-1-controlled",
+          "--network",
+          "none",
+          "--memory",
+          "64m",
+          "--cpus",
+          "0.25",
+          "--pids-limit",
+          "32",
+          "--user",
+          "0:0",
+          "--security-opt",
+          "seccomp=<PROJECT_ROOT>/.runtime/research/deny-getpgid.json",
+          "--entrypoint",
+          "python",
+          "container-security-lab-probe:1.1.0",
+          "/research/probe.py",
+          "getpgid"
+        ]
+      },
+      "verdict": "confirmed",
+      "order": [
+        "reference",
+        "controlled"
+      ],
+      "scope": "one Docker runtime option; custom seccomp is not RuntimeDefault"
+    },
+    {
+      "id": 6,
+      "factor": "admission_host_pid",
+      "repeat": 1,
+      "timestamp_utc": "2026-11-09T21:20:28.395991+00:00",
+      "reference": {
+        "allowed": true,
+        "returncode": 0,
+        "stderr": "",
+        "namespace": "article-baseline",
+        "manifest": {
+          "apiVersion": "v1",
+          "kind": "Pod",
+          "metadata": {
+            "name": "csl-research-dry-run",
+            "namespace": "article-baseline"
+          },
+          "spec": {
+            "restartPolicy": "Never",
+            "securityContext": {
+              "runAsNonRoot": true,
+              "runAsUser": 10001,
+              "seccompProfile": {
+                "type": "RuntimeDefault"
+              }
+            },
+            "containers": [
+              {
+                "name": "test",
+                "image": "container-security-lab:1.1.0",
+                "imagePullPolicy": "Never",
+                "securityContext": {
+                  "allowPrivilegeEscalation": false,
+                  "capabilities": {
+                    "drop": [
+                      "ALL"
+                    ]
+                  }
+                },
+                "resources": {
+                  "requests": {
+                    "cpu": "10m",
+                    "memory": "16Mi"
+                  },
+                  "limits": {
+                    "cpu": "100m",
+                    "memory": "64Mi"
+                  }
+                }
+              }
+            ],
+            "hostPID": true
+          }
+        }
+      },
+      "controlled": {
+        "allowed": false,
+        "returncode": 1,
+        "stderr": "Error from server (Forbidden): error when creating \"STDIN\": pods \"csl-research-dry-run\" is forbidden: violates PodSecurity \"restricted:v1.37\": host namespaces (hostPID=true)",
+        "namespace": "article-secure",
+        "manifest": {
+          "apiVersion": "v1",
+          "kind": "Pod",
+          "metadata": {
+            "name": "csl-research-dry-run",
+            "namespace": "article-secure"
+          },
+          "spec": {
+            "restartPolicy": "Never",
+            "securityContext": {
+              "runAsNonRoot": true,
+              "runAsUser": 10001,
+              "seccompProfile": {
+                "type": "RuntimeDefault"
+              }
+            },
+            "containers": [
+              {
+                "name": "test",
+                "image": "container-security-lab:1.1.0",
+                "imagePullPolicy": "Never",
+                "securityContext": {
+                  "allowPrivilegeEscalation": false,
+                  "capabilities": {
+                    "drop": [
+                      "ALL"
+                    ]
+                  }
+                },
+                "resources": {
+                  "requests": {
+                    "cpu": "10m",
+                    "memory": "16Mi"
+                  },
+                  "limits": {
+                    "cpu": "100m",
+                    "memory": "64Mi"
+                  }
+                }
+              }
+            ],
+            "hostPID": true
+          }
+        }
+      },
+      "verdict": "confirmed",
+      "valid_manifest_positive_control": {
+        "allowed": true,
+        "returncode": 0,
+        "stderr": "",
+        "namespace": "article-secure",
+        "manifest": {
+          "apiVersion": "v1",
+          "kind": "Pod",
+          "metadata": {
+            "name": "csl-research-dry-run",
+            "namespace": "article-secure"
+          },
+          "spec": {
+            "restartPolicy": "Never",
+            "securityContext": {
+              "runAsNonRoot": true,
+              "runAsUser": 10001,
+              "seccompProfile": {
+                "type": "RuntimeDefault"
+              }
+            },
+            "containers": [
+              {
+                "name": "test",
+                "image": "container-security-lab:1.1.0",
+                "imagePullPolicy": "Never",
+                "securityContext": {
+                  "allowPrivilegeEscalation": false,
+                  "capabilities": {
+                    "drop": [
+                      "ALL"
+                    ]
+                  }
+                },
+                "resources": {
+                  "requests": {
+                    "cpu": "10m",
+                    "memory": "16Mi"
+                  },
+                  "limits": {
+                    "cpu": "100m",
+                    "memory": "64Mi"
+                  }
+                }
+              }
+            ]
+          }
+        }
+      },
+      "scope": "one-field manifest mutation; API server dry-run only, no Pod starts"
+    },
+    {
+      "id": 7,
+      "factor": "admission_root_uid",
+      "repeat": 1,
+      "timestamp_utc": "2026-11-09T21:20:28.715196+00:00",
+      "reference": {
+        "allowed": true,
+        "returncode": 0,
+        "stderr": "",
+        "namespace": "article-baseline",
+        "manifest": {
+          "apiVersion": "v1",
+          "kind": "Pod",
+          "metadata": {
+            "name": "csl-research-dry-run",
+            "namespace": "article-baseline"
+          },
+          "spec": {
+            "restartPolicy": "Never",
+            "securityContext": {
+              "runAsNonRoot": true,
+              "runAsUser": 0,
+              "seccompProfile": {
+                "type": "RuntimeDefault"
+              }
+            },
+            "containers": [
+              {
+                "name": "test",
+                "image": "container-security-lab:1.1.0",
+                "imagePullPolicy": "Never",
+                "securityContext": {
+                  "allowPrivilegeEscalation": false,
+                  "capabilities": {
+                    "drop": [
+                      "ALL"
+                    ]
+                  }
+                },
+                "resources": {
+                  "requests": {
+                    "cpu": "10m",
+                    "memory": "16Mi"
+                  },
+                  "limits": {
+                    "cpu": "100m",
+                    "memory": "64Mi"
+                  }
+                }
+              }
+            ]
+          }
+        }
+      },
+      "controlled": {
+        "allowed": false,
+        "returncode": 1,
+        "stderr": "Error from server (Forbidden): error when creating \"STDIN\": pods \"csl-research-dry-run\" is forbidden: violates PodSecurity \"restricted:v1.37\": runAsUser=0 (pod must not set runAsUser=0)",
+        "namespace": "article-secure",
+        "manifest": {
+          "apiVersion": "v1",
+          "kind": "Pod",
+          "metadata": {
+            "name": "csl-research-dry-run",
+            "namespace": "article-secure"
+          },
+          "spec": {
+            "restartPolicy": "Never",
+            "securityContext": {
+              "runAsNonRoot": true,
+              "runAsUser": 0,
+              "seccompProfile": {
+                "type": "RuntimeDefault"
+              }
+            },
+            "containers": [
+              {
+                "name": "test",
+                "image": "container-security-lab:1.1.0",
+                "imagePullPolicy": "Never",
+                "securityContext": {
+                  "allowPrivilegeEscalation": false,
+                  "capabilities": {
+                    "drop": [
+                      "ALL"
+                    ]
+                  }
+                },
+                "resources": {
+                  "requests": {
+                    "cpu": "10m",
+                    "memory": "16Mi"
+                  },
+                  "limits": {
+                    "cpu": "100m",
+                    "memory": "64Mi"
+                  }
+                }
+              }
+            ]
+          }
+        }
+      },
+      "verdict": "confirmed",
+      "valid_manifest_positive_control": {
+        "allowed": true,
+        "returncode": 0,
+        "stderr": "",
+        "namespace": "article-secure",
+        "manifest": {
+          "apiVersion": "v1",
+          "kind": "Pod",
+          "metadata": {
+            "name": "csl-research-dry-run",
+            "namespace": "article-secure"
+          },
+          "spec": {
+            "restartPolicy": "Never",
+            "securityContext": {
+              "runAsNonRoot": true,
+              "runAsUser": 10001,
+              "seccompProfile": {
+                "type": "RuntimeDefault"
+              }
+            },
+            "containers": [
+              {
+                "name": "test",
+                "image": "container-security-lab:1.1.0",
+                "imagePullPolicy": "Never",
+                "securityContext": {
+                  "allowPrivilegeEscalation": false,
+                  "capabilities": {
+                    "drop": [
+                      "ALL"
+                    ]
+                  }
+                },
+                "resources": {
+                  "requests": {
+                    "cpu": "10m",
+                    "memory": "16Mi"
+                  },
+                  "limits": {
+                    "cpu": "100m",
+                    "memory": "64Mi"
+                  }
+                }
+              }
+            ]
+          }
+        }
+      },
+      "scope": "one-field manifest mutation; API server dry-run only, no Pod starts"
+    },
+    {
+      "id": 8,
+      "factor": "admission_privilege_escalation",
+      "repeat": 1,
+      "timestamp_utc": "2026-11-09T21:20:29.034325+00:00",
+      "reference": {
+        "allowed": true,
+        "returncode": 0,
+        "stderr": "",
+        "namespace": "article-baseline",
+        "manifest": {
+          "apiVersion": "v1",
+          "kind": "Pod",
+          "metadata": {
+            "name": "csl-research-dry-run",
+            "namespace": "article-baseline"
+          },
+          "spec": {
+            "restartPolicy": "Never",
+            "securityContext": {
+              "runAsNonRoot": true,
+              "runAsUser": 10001,
+              "seccompProfile": {
+                "type": "RuntimeDefault"
+              }
+            },
+            "containers": [
+              {
+                "name": "test",
+                "image": "container-security-lab:1.1.0",
+                "imagePullPolicy": "Never",
+                "securityContext": {
+                  "allowPrivilegeEscalation": true,
+                  "capabilities": {
+                    "drop": [
+                      "ALL"
+                    ]
+                  }
+                },
+                "resources": {
+                  "requests": {
+                    "cpu": "10m",
+                    "memory": "16Mi"
+                  },
+                  "limits": {
+                    "cpu": "100m",
+                    "memory": "64Mi"
+                  }
+                }
+              }
+            ]
+          }
+        }
+      },
+      "controlled": {
+        "allowed": false,
+        "returncode": 1,
+        "stderr": "Error from server (Forbidden): error when creating \"STDIN\": pods \"csl-research-dry-run\" is forbidden: violates PodSecurity \"restricted:v1.37\": allowPrivilegeEscalation != false (container \"test\" must set securityContext.allowPrivilegeEscalation=false)",
+        "namespace": "article-secure",
+        "manifest": {
+          "apiVersion": "v1",
+          "kind": "Pod",
+          "metadata": {
+            "name": "csl-research-dry-run",
+            "namespace": "article-secure"
+          },
+          "spec": {
+            "restartPolicy": "Never",
+            "securityContext": {
+              "runAsNonRoot": true,
+              "runAsUser": 10001,
+              "seccompProfile": {
+                "type": "RuntimeDefault"
+              }
+            },
+            "containers": [
+              {
+                "name": "test",
+                "image": "container-security-lab:1.1.0",
+                "imagePullPolicy": "Never",
+                "securityContext": {
+                  "allowPrivilegeEscalation": true,
+                  "capabilities": {
+                    "drop": [
+                      "ALL"
+                    ]
+                  }
+                },
+                "resources": {
+                  "requests": {
+                    "cpu": "10m",
+                    "memory": "16Mi"
+                  },
+                  "limits": {
+                    "cpu": "100m",
+                    "memory": "64Mi"
+                  }
+                }
+              }
+            ]
+          }
+        }
+      },
+      "verdict": "confirmed",
+      "valid_manifest_positive_control": {
+        "allowed": true,
+        "returncode": 0,
+        "stderr": "",
+        "namespace": "article-secure",
+        "manifest": {
+          "apiVersion": "v1",
+          "kind": "Pod",
+          "metadata": {
+            "name": "csl-research-dry-run",
+            "namespace": "article-secure"
+          },
+          "spec": {
+            "restartPolicy": "Never",
+            "securityContext": {
+              "runAsNonRoot": true,
+              "runAsUser": 10001,
+              "seccompProfile": {
+                "type": "RuntimeDefault"
+              }
+            },
+            "containers": [
+              {
+                "name": "test",
+                "image": "container-security-lab:1.1.0",
+                "imagePullPolicy": "Never",
+                "securityContext": {
+                  "allowPrivilegeEscalation": false,
+                  "capabilities": {
+                    "drop": [
+                      "ALL"
+                    ]
+                  }
+                },
+                "resources": {
+                  "requests": {
+                    "cpu": "10m",
+                    "memory": "16Mi"
+                  },
+                  "limits": {
+                    "cpu": "100m",
+                    "memory": "64Mi"
+                  }
+                }
+              }
+            ]
+          }
+        }
+      },
+      "scope": "one-field manifest mutation; API server dry-run only, no Pod starts"
+    },
+    {
+      "id": 9,
+      "factor": "admission_added_capability",
+      "repeat": 1,
+      "timestamp_utc": "2026-11-09T21:20:29.366279+00:00",
+      "reference": {
+        "allowed": true,
+        "returncode": 0,
+        "stderr": "",
+        "namespace": "article-baseline",
+        "manifest": {
+          "apiVersion": "v1",
+          "kind": "Pod",
+          "metadata": {
+            "name": "csl-research-dry-run",
+            "namespace": "article-baseline"
+          },
+          "spec": {
+            "restartPolicy": "Never",
+            "securityContext": {
+              "runAsNonRoot": true,
+              "runAsUser": 10001,
+              "seccompProfile": {
+                "type": "RuntimeDefault"
+              }
+            },
+            "containers": [
+              {
+                "name": "test",
+                "image": "container-security-lab:1.1.0",
+                "imagePullPolicy": "Never",
+                "securityContext": {
+                  "allowPrivilegeEscalation": false,
+                  "capabilities": {
+                    "drop": [
+                      "ALL"
+                    ],
+                    "add": [
+                      "NET_ADMIN"
+                    ]
+                  }
+                },
+                "resources": {
+                  "requests": {
+                    "cpu": "10m",
+                    "memory": "16Mi"
+                  },
+                  "limits": {
+                    "cpu": "100m",
+                    "memory": "64Mi"
+                  }
+                }
+              }
+            ]
+          }
+        }
+      },
+      "controlled": {
+        "allowed": false,
+        "returncode": 1,
+        "stderr": "Error from server (Forbidden): error when creating \"STDIN\": pods \"csl-research-dry-run\" is forbidden: violates PodSecurity \"restricted:v1.37\": unrestricted capabilities (container \"test\" must not include \"NET_ADMIN\" in securityContext.capabilities.add)",
+        "namespace": "article-secure",
+        "manifest": {
+          "apiVersion": "v1",
+          "kind": "Pod",
+          "metadata": {
+            "name": "csl-research-dry-run",
+            "namespace": "article-secure"
+          },
+          "spec": {
+            "restartPolicy": "Never",
+            "securityContext": {
+              "runAsNonRoot": true,
+              "runAsUser": 10001,
+              "seccompProfile": {
+                "type": "RuntimeDefault"
+              }
+            },
+            "containers": [
+              {
+                "name": "test",
+                "image": "container-security-lab:1.1.0",
+                "imagePullPolicy": "Never",
+                "securityContext": {
+                  "allowPrivilegeEscalation": false,
+                  "capabilities": {
+                    "drop": [
+                      "ALL"
+                    ],
+                    "add": [
+                      "NET_ADMIN"
+                    ]
+                  }
+                },
+                "resources": {
+                  "requests": {
+                    "cpu": "10m",
+                    "memory": "16Mi"
+                  },
+                  "limits": {
+                    "cpu": "100m",
+                    "memory": "64Mi"
+                  }
+                }
+              }
+            ]
+          }
+        }
+      },
+      "verdict": "confirmed",
+      "valid_manifest_positive_control": {
+        "allowed": true,
+        "returncode": 0,
+        "stderr": "",
+        "namespace": "article-secure",
+        "manifest": {
+          "apiVersion": "v1",
+          "kind": "Pod",
+          "metadata": {
+            "name": "csl-research-dry-run",
+            "namespace": "article-secure"
+          },
+          "spec": {
+            "restartPolicy": "Never",
+            "securityContext": {
+              "runAsNonRoot": true,
+              "runAsUser": 10001,
+              "seccompProfile": {
+                "type": "RuntimeDefault"
+              }
+            },
+            "containers": [
+              {
+                "name": "test",
+                "image": "container-security-lab:1.1.0",
+                "imagePullPolicy": "Never",
+                "securityContext": {
+                  "allowPrivilegeEscalation": false,
+                  "capabilities": {
+                    "drop": [
+                      "ALL"
+                    ]
+                  }
+                },
+                "resources": {
+                  "requests": {
+                    "cpu": "10m",
+                    "memory": "16Mi"
+                  },
+                  "limits": {
+                    "cpu": "100m",
+                    "memory": "64Mi"
+                  }
+                }
+              }
+            ]
+          }
+        }
+      },
+      "scope": "one-field manifest mutation; API server dry-run only, no Pod starts"
+    },
+    {
+      "id": 10,
+      "factor": "admission_unconfined_seccomp",
+      "repeat": 1,
+      "timestamp_utc": "2026-11-09T21:20:29.700899+00:00",
+      "reference": {
+        "allowed": true,
+        "returncode": 0,
+        "stderr": "",
+        "namespace": "article-baseline",
+        "manifest": {
+          "apiVersion": "v1",
+          "kind": "Pod",
+          "metadata": {
+            "name": "csl-research-dry-run",
+            "namespace": "article-baseline"
+          },
+          "spec": {
+            "restartPolicy": "Never",
+            "securityContext": {
+              "runAsNonRoot": true,
+              "runAsUser": 10001,
+              "seccompProfile": {
+                "type": "Unconfined"
+              }
+            },
+            "containers": [
+              {
+                "name": "test",
+                "image": "container-security-lab:1.1.0",
+                "imagePullPolicy": "Never",
+                "securityContext": {
+                  "allowPrivilegeEscalation": false,
+                  "capabilities": {
+                    "drop": [
+                      "ALL"
+                    ]
+                  }
+                },
+                "resources": {
+                  "requests": {
+                    "cpu": "10m",
+                    "memory": "16Mi"
+                  },
+                  "limits": {
+                    "cpu": "100m",
+                    "memory": "64Mi"
+                  }
+                }
+              }
+            ]
+          }
+        }
+      },
+      "controlled": {
+        "allowed": false,
+        "returncode": 1,
+        "stderr": "Error from server (Forbidden): error when creating \"STDIN\": pods \"csl-research-dry-run\" is forbidden: violates PodSecurity \"restricted:v1.37\": seccompProfile (pod must not set securityContext.seccompProfile.type to \"Unconfined\")",
+        "namespace": "article-secure",
+        "manifest": {
+          "apiVersion": "v1",
+          "kind": "Pod",
+          "metadata": {
+            "name": "csl-research-dry-run",
+            "namespace": "article-secure"
+          },
+          "spec": {
+            "restartPolicy": "Never",
+            "securityContext": {
+              "runAsNonRoot": true,
+              "runAsUser": 10001,
+              "seccompProfile": {
+                "type": "Unconfined"
+              }
+            },
+            "containers": [
+              {
+                "name": "test",
+                "image": "container-security-lab:1.1.0",
+                "imagePullPolicy": "Never",
+                "securityContext": {
+                  "allowPrivilegeEscalation": false,
+                  "capabilities": {
+                    "drop": [
+                      "ALL"
+                    ]
+                  }
+                },
+                "resources": {
+                  "requests": {
+                    "cpu": "10m",
+                    "memory": "16Mi"
+                  },
+                  "limits": {
+                    "cpu": "100m",
+                    "memory": "64Mi"
+                  }
+                }
+              }
+            ]
+          }
+        }
+      },
+      "verdict": "confirmed",
+      "valid_manifest_positive_control": {
+        "allowed": true,
+        "returncode": 0,
+        "stderr": "",
+        "namespace": "article-secure",
+        "manifest": {
+          "apiVersion": "v1",
+          "kind": "Pod",
+          "metadata": {
+            "name": "csl-research-dry-run",
+            "namespace": "article-secure"
+          },
+          "spec": {
+            "restartPolicy": "Never",
+            "securityContext": {
+              "runAsNonRoot": true,
+              "runAsUser": 10001,
+              "seccompProfile": {
+                "type": "RuntimeDefault"
+              }
+            },
+            "containers": [
+              {
+                "name": "test",
+                "image": "container-security-lab:1.1.0",
+                "imagePullPolicy": "Never",
+                "securityContext": {
+                  "allowPrivilegeEscalation": false,
+                  "capabilities": {
+                    "drop": [
+                      "ALL"
+                    ]
+                  }
+                },
+                "resources": {
+                  "requests": {
+                    "cpu": "10m",
+                    "memory": "16Mi"
+                  },
+                  "limits": {
+                    "cpu": "100m",
+                    "memory": "64Mi"
+                  }
+                }
+              }
+            ]
+          }
+        }
+      },
+      "scope": "one-field manifest mutation; API server dry-run only, no Pod starts"
+    },
+    {
+      "id": 11,
+      "factor": "admission_host_network",
+      "repeat": 1,
+      "timestamp_utc": "2026-11-09T21:20:30.040350+00:00",
+      "reference": {
+        "allowed": true,
+        "returncode": 0,
+        "stderr": "",
+        "namespace": "article-baseline",
+        "manifest": {
+          "apiVersion": "v1",
+          "kind": "Pod",
+          "metadata": {
+            "name": "csl-research-dry-run",
+            "namespace": "article-baseline"
+          },
+          "spec": {
+            "restartPolicy": "Never",
+            "securityContext": {
+              "runAsNonRoot": true,
+              "runAsUser": 10001,
+              "seccompProfile": {
+                "type": "RuntimeDefault"
+              }
+            },
+            "containers": [
+              {
+                "name": "test",
+                "image": "container-security-lab:1.1.0",
+                "imagePullPolicy": "Never",
+                "securityContext": {
+                  "allowPrivilegeEscalation": false,
+                  "capabilities": {
+                    "drop": [
+                      "ALL"
+                    ]
+                  }
+                },
+                "resources": {
+                  "requests": {
+                    "cpu": "10m",
+                    "memory": "16Mi"
+                  },
+                  "limits": {
+                    "cpu": "100m",
+                    "memory": "64Mi"
+                  }
+                }
+              }
+            ],
+            "hostNetwork": true
+          }
+        }
+      },
+      "controlled": {
+        "allowed": false,
+        "returncode": 1,
+        "stderr": "Error from server (Forbidden): error when creating \"STDIN\": pods \"csl-research-dry-run\" is forbidden: violates PodSecurity \"restricted:v1.37\": host namespaces (hostNetwork=true)",
+        "namespace": "article-secure",
+        "manifest": {
+          "apiVersion": "v1",
+          "kind": "Pod",
+          "metadata": {
+            "name": "csl-research-dry-run",
+            "namespace": "article-secure"
+          },
+          "spec": {
+            "restartPolicy": "Never",
+            "securityContext": {
+              "runAsNonRoot": true,
+              "runAsUser": 10001,
+              "seccompProfile": {
+                "type": "RuntimeDefault"
+              }
+            },
+            "containers": [
+              {
+                "name": "test",
+                "image": "container-security-lab:1.1.0",
+                "imagePullPolicy": "Never",
+                "securityContext": {
+                  "allowPrivilegeEscalation": false,
+                  "capabilities": {
+                    "drop": [
+                      "ALL"
+                    ]
+                  }
+                },
+                "resources": {
+                  "requests": {
+                    "cpu": "10m",
+                    "memory": "16Mi"
+                  },
+                  "limits": {
+                    "cpu": "100m",
+                    "memory": "64Mi"
+                  }
+                }
+              }
+            ],
+            "hostNetwork": true
+          }
+        }
+      },
+      "verdict": "confirmed",
+      "valid_manifest_positive_control": {
+        "allowed": true,
+        "returncode": 0,
+        "stderr": "",
+        "namespace": "article-secure",
+        "manifest": {
+          "apiVersion": "v1",
+          "kind": "Pod",
+          "metadata": {
+            "name": "csl-research-dry-run",
+            "namespace": "article-secure"
+          },
+          "spec": {
+            "restartPolicy": "Never",
+            "securityContext": {
+              "runAsNonRoot": true,
+              "runAsUser": 10001,
+              "seccompProfile": {
+                "type": "RuntimeDefault"
+              }
+            },
+            "containers": [
+              {
+                "name": "test",
+                "image": "container-security-lab:1.1.0",
+                "imagePullPolicy": "Never",
+                "securityContext": {
+                  "allowPrivilegeEscalation": false,
+                  "capabilities": {
+                    "drop": [
+                      "ALL"
+                    ]
+                  }
+                },
+                "resources": {
+                  "requests": {
+                    "cpu": "10m",
+                    "memory": "16Mi"
+                  },
+                  "limits": {
+                    "cpu": "100m",
+                    "memory": "64Mi"
+                  }
+                }
+              }
+            ]
+          }
+        }
+      },
+      "scope": "one-field manifest mutation; API server dry-run only, no Pod starts"
+    },
+    {
+      "id": 12,
+      "factor": "network_policy_set",
+      "repeat": 1,
+      "timestamp_utc": "2026-11-09T21:20:37.364842+00:00",
+      "reference": {
+        "allowed": true,
+        "stable_samples": 3,
+        "samples": [
+          {
+            "reachable": true,
+            "status": 200,
+            "payload": {
+              "status": "ok",
+              "role": "store"
+            },
+            "kind": "http_response",
+            "timestamp_utc": "2026-11-09T21:20:31.058220+00:00"
+          },
+          {
+            "reachable": true,
+            "status": 200,
+            "payload": {
+              "status": "ok",
+              "role": "store"
+            },
+            "kind": "http_response",
+            "timestamp_utc": "2026-11-09T21:20:31.954351+00:00"
+          },
+          {
+            "reachable": true,
+            "status": 200,
+            "payload": {
+              "status": "ok",
+              "role": "store"
+            },
+            "kind": "http_response",
+            "timestamp_utc": "2026-11-09T21:20:32.849172+00:00"
+          }
+        ]
+      },
+      "controlled": {
+        "allowed": false,
+        "stable_samples": 3,
+        "samples": [
+          {
+            "reachable": false,
+            "error_type": "URLError",
+            "error": "<urlopen error [Errno 111] Connection refused>",
+            "kind": "connection_refused",
+            "timestamp_utc": "2026-11-09T21:20:34.853821+00:00"
+          },
+          {
+            "reachable": false,
+            "error_type": "URLError",
+            "error": "<urlopen error [Errno 111] Connection refused>",
+            "kind": "connection_refused",
+            "timestamp_utc": "2026-11-09T21:20:35.783709+00:00"
+          },
+          {
+            "reachable": false,
+            "error_type": "URLError",
+            "error": "<urlopen error [Errno 111] Connection refused>",
+            "kind": "connection_refused",
+            "timestamp_utc": "2026-11-09T21:20:36.719298+00:00"
+          }
+        ]
+      },
+      "verdict": "confirmed",
+      "target": "http://10.73.0.8:8080/health",
+      "application_controls": {
+        "before": {
+          "reachable": true,
+          "status": 200,
+          "payload": {
+            "notes": [
+              {
+                "id": 1,
+                "text": "Container security experiment"
+              }
+            ],
+            "count": 1
+          },
+          "kind": "http_response",
+          "timestamp_utc": "2026-11-09T21:20:33.521845+00:00"
+        },
+        "after": {
+          "reachable": true,
+          "status": 200,
+          "payload": {
+            "notes": [
+              {
+                "id": 1,
+                "text": "Container security experiment"
+              }
+            ],
+            "count": 1
+          },
+          "kind": "http_response",
+          "timestamp_utc": "2026-11-09T21:20:37.364828+00:00"
+        }
+      },
+      "scope": "six-policy component enabled/disabled; ingress and egress are not separated"
+    },
+    {
+      "id": 13,
+      "factor": "rbac_secret_list",
+      "repeat": 1,
+      "timestamp_utc": "2026-11-09T21:20:38.390772+00:00",
+      "reference": {
+        "allowed": true,
+        "stdout": "yes",
+        "stderr": ""
+      },
+      "controlled": {
+        "allowed": false,
+        "stdout": "no",
+        "stderr": ""
+      },
+      "verdict": "confirmed",
+      "pod_list_positive_control": {
+        "allowed": true,
+        "stdout": "yes",
+        "stderr": ""
+      },
+      "scope": "SubjectAccessReview via administrator impersonation; no Secret values read"
+    }
+  ],
+  "summary": {
+    "confirmed": 13
+  }
+}

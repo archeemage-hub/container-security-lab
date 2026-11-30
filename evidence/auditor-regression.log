@@ -1,0 +1,101 @@
+Checker 1.1.0
+test_rejects_different_objects_in_admission_pair (source_consistency_cases.SourceConsistencyTest.test_rejects_different_objects_in_admission_pair) ... FAIL
+test_rejects_failed_application_control (source_consistency_cases.SourceConsistencyTest.test_rejects_failed_application_control) ... FAIL
+test_rejects_forged_identity (source_consistency_cases.SourceConsistencyTest.test_rejects_forged_identity) ... FAIL
+test_rejects_forged_rbac_answer (source_consistency_cases.SourceConsistencyTest.test_rejects_forged_rbac_answer) ... FAIL
+test_rejects_invalid_api_object_counted_as_policy_rejection (source_consistency_cases.SourceConsistencyTest.test_rejects_invalid_api_object_counted_as_policy_rejection) ... FAIL
+test_rejects_missing_stable_network_samples (source_consistency_cases.SourceConsistencyTest.test_rejects_missing_stable_network_samples) ... FAIL
+test_rejects_wrong_errno_with_unchanged_success_flags (source_consistency_cases.SourceConsistencyTest.test_rejects_wrong_errno_with_unchanged_success_flags) ... FAIL
+test_requires_positive_admission_control (source_consistency_cases.SourceConsistencyTest.test_requires_positive_admission_control) ... FAIL
+
+======================================================================
+FAIL: test_rejects_different_objects_in_admission_pair (source_consistency_cases.SourceConsistencyTest.test_rejects_different_objects_in_admission_pair)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<PROJECT_ROOT>/tests/test_evidence_sources.py", line 41, in test_rejects_different_objects_in_admission_pair
+    with self.assertRaises(ValueError):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_rejects_failed_application_control (source_consistency_cases.SourceConsistencyTest.test_rejects_failed_application_control)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<PROJECT_ROOT>/tests/test_evidence_sources.py", line 51, in test_rejects_failed_application_control
+    with self.assertRaises(ValueError):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_rejects_forged_identity (source_consistency_cases.SourceConsistencyTest.test_rejects_forged_identity)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<PROJECT_ROOT>/tests/test_evidence_sources.py", line 26, in test_rejects_forged_identity
+    with self.assertRaises(ValueError):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_rejects_forged_rbac_answer (source_consistency_cases.SourceConsistencyTest.test_rejects_forged_rbac_answer)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<PROJECT_ROOT>/tests/test_evidence_sources.py", line 56, in test_rejects_forged_rbac_answer
+    with self.assertRaises(ValueError):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_rejects_invalid_api_object_counted_as_policy_rejection (source_consistency_cases.SourceConsistencyTest.test_rejects_invalid_api_object_counted_as_policy_rejection)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<PROJECT_ROOT>/tests/test_evidence_sources.py", line 31, in test_rejects_invalid_api_object_counted_as_policy_rejection
+    with self.assertRaises(ValueError):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_rejects_missing_stable_network_samples (source_consistency_cases.SourceConsistencyTest.test_rejects_missing_stable_network_samples)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<PROJECT_ROOT>/tests/test_evidence_sources.py", line 46, in test_rejects_missing_stable_network_samples
+    with self.assertRaises(ValueError):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_rejects_wrong_errno_with_unchanged_success_flags (source_consistency_cases.SourceConsistencyTest.test_rejects_wrong_errno_with_unchanged_success_flags)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<PROJECT_ROOT>/tests/test_evidence_sources.py", line 21, in test_rejects_wrong_errno_with_unchanged_success_flags
+    with self.assertRaises(ValueError):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_requires_positive_admission_control (source_consistency_cases.SourceConsistencyTest.test_requires_positive_admission_control)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<PROJECT_ROOT>/tests/test_evidence_sources.py", line 36, in test_requires_positive_admission_control
+    with self.assertRaises(ValueError):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.012s
+
+FAILED (failures=8)
+
+Checker 1.2.0
+test_rejects_different_objects_in_admission_pair (source_consistency_cases.SourceConsistencyTest.test_rejects_different_objects_in_admission_pair) ... ok
+test_rejects_failed_application_control (source_consistency_cases.SourceConsistencyTest.test_rejects_failed_application_control) ... ok
+test_rejects_forged_identity (source_consistency_cases.SourceConsistencyTest.test_rejects_forged_identity) ... ok
+test_rejects_forged_rbac_answer (source_consistency_cases.SourceConsistencyTest.test_rejects_forged_rbac_answer) ... ok
+test_rejects_invalid_api_object_counted_as_policy_rejection (source_consistency_cases.SourceConsistencyTest.test_rejects_invalid_api_object_counted_as_policy_rejection) ... ok
+test_rejects_missing_stable_network_samples (source_consistency_cases.SourceConsistencyTest.test_rejects_missing_stable_network_samples) ... ok
+test_rejects_wrong_errno_with_unchanged_success_flags (source_consistency_cases.SourceConsistencyTest.test_rejects_wrong_errno_with_unchanged_success_flags) ... ok
+test_requires_positive_admission_control (source_consistency_cases.SourceConsistencyTest.test_requires_positive_admission_control) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.018s
+
+OK

@@ -1,0 +1,23 @@
+name: Evidence
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  check-evidence:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          persist-credentials: false
+      - name: Run unit tests
+        run: python3 -m unittest discover -s tests -v
+      - name: Audit the two research series
+        run: python3 scripts/check_evidence.py --require-controls
+      - name: Compare both auditors on the original cases
+        run: python3 scripts/compare_auditors.py
+      - name: Verify the file manifest
+        run: sha256sum --strict -c --quiet MANIFEST.sha256

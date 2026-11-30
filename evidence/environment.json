@@ -1,6 +1,6 @@
 {
-  "timestamp_utc": "2026-10-12T17:17:15.994511+00:00",
-  "kernel": "6.17.0-14-generic",
+  "timestamp_utc": "2026-11-09T22:28:56.840023+00:00",
+  "kernel": "7.0.0-38-generic",
   "docker": {
     "Client": {
       "Platform": {
@@ -36,7 +36,7 @@
             "Experimental": "false",
             "GitCommit": "6c91b92",
             "GoVersion": "go1.26.2",
-            "KernelVersion": "6.17.0-14-generic",
+            "KernelVersion": "7.0.0-38-generic",
             "MinAPIVersion": "1.40",
             "Module": "github.com/moby/moby/v2",
             "ModuleVersion": "v2.0.0+unknown",
@@ -67,7 +67,7 @@
       ],
       "GitCommit": "6c91b92",
       "GoVersion": "go1.26.2",
-      "KernelVersion": "6.17.0-14-generic",
+      "KernelVersion": "7.0.0-38-generic",
       "BuildTime": "2026-04-20T16:32:37.000000000+00:00"
     }
   },
@@ -102,41 +102,41 @@
   },
   "node": {
     "architecture": "amd64",
-    "bootID": "41ae7a50-aab2-4727-8020-e2ab4a5782da",
+    "bootID": "<REDACTED>",
     "containerRuntimeVersion": "containerd://2.3.4-k3s1",
-    "kernelVersion": "6.17.0-14-generic",
+    "kernelVersion": "7.0.0-38-generic",
     "kubeProxyVersion": "",
     "kubeletVersion": "v1.37.1+k3s1",
-    "machineID": "",
+    "machineID": "<REDACTED>",
     "operatingSystem": "linux",
     "osImage": "K3s v1.37.1+k3s1",
     "runningInUserNamespace": false,
     "swap": {
       "capacity": 68719472640
     },
-    "systemUUID": "03000200-0400-0500-0006-000700080009"
+    "systemUUID": "<REDACTED>"
   },
-  "app_image": "sha256:3993f2443764b2124700e0394a024e197d694b8e8249d055e787b9a2a35e87f5",
+  "app_image": "sha256:45e5b904ef8e74c80937a2148e285f3b077ef511e2ff37166997294f382d6230",
   "cluster_image": [
     "rancher/k3s@sha256:ca7f37d993d82ef0dcdcfecb2e0e2618ea541dbaffc620c8cedebe01a82acd0d"
   ],
   "secret_contents_recorded": false,
   "running_image_ids": {
     "docker": {
-      "csl-baseline-store-1": "sha256:3993f2443764b2124700e0394a024e197d694b8e8249d055e787b9a2a35e87f5",
-      "csl-baseline-gateway-1": "sha256:3993f2443764b2124700e0394a024e197d694b8e8249d055e787b9a2a35e87f5",
-      "csl-hardened-store-1": "sha256:3993f2443764b2124700e0394a024e197d694b8e8249d055e787b9a2a35e87f5",
-      "csl-hardened-gateway-1": "sha256:3993f2443764b2124700e0394a024e197d694b8e8249d055e787b9a2a35e87f5"
+      "csl-repro-27d3458b-baseline-store-1": "sha256:45e5b904ef8e74c80937a2148e285f3b077ef511e2ff37166997294f382d6230",
+      "csl-repro-27d3458b-baseline-gateway-1": "sha256:45e5b904ef8e74c80937a2148e285f3b077ef511e2ff37166997294f382d6230",
+      "csl-repro-27d3458b-hardened-store-1": "sha256:45e5b904ef8e74c80937a2148e285f3b077ef511e2ff37166997294f382d6230",
+      "csl-repro-27d3458b-hardened-gateway-1": "sha256:45e5b904ef8e74c80937a2148e285f3b077ef511e2ff37166997294f382d6230"
     },
     "kubernetes": {
-      "article-baseline/gateway-7f7c646f45-6d62c/gateway": "sha256:dd62acf75876efb40df4749dcaa4c7fe9b329dd154471caeff4ccee348dea42a",
+      "article-baseline/gateway-7bf6f5976-9zw5j/gateway": "sha256:dd62acf75876efb40df4749dcaa4c7fe9b329dd154471caeff4ccee348dea42a",
       "article-baseline/outsider/probe": "sha256:dd62acf75876efb40df4749dcaa4c7fe9b329dd154471caeff4ccee348dea42a",
       "article-baseline/reader/probe": "sha256:dd62acf75876efb40df4749dcaa4c7fe9b329dd154471caeff4ccee348dea42a",
-      "article-baseline/store-6bb4d99b77-9dr5v/store": "sha256:dd62acf75876efb40df4749dcaa4c7fe9b329dd154471caeff4ccee348dea42a",
-      "article-secure/gateway-57cf548f59-dxfmn/gateway": "sha256:dd62acf75876efb40df4749dcaa4c7fe9b329dd154471caeff4ccee348dea42a",
+      "article-baseline/store-74b9465458-42md6/store": "sha256:dd62acf75876efb40df4749dcaa4c7fe9b329dd154471caeff4ccee348dea42a",
+      "article-secure/gateway-bf468595-4z5qs/gateway": "sha256:dd62acf75876efb40df4749dcaa4c7fe9b329dd154471caeff4ccee348dea42a",
       "article-secure/outsider/probe": "sha256:dd62acf75876efb40df4749dcaa4c7fe9b329dd154471caeff4ccee348dea42a",
       "article-secure/reader/probe": "sha256:dd62acf75876efb40df4749dcaa4c7fe9b329dd154471caeff4ccee348dea42a",
-      "article-secure/store-64766cf6b7-j8j5k/store": "sha256:dd62acf75876efb40df4749dcaa4c7fe9b329dd154471caeff4ccee348dea42a"
+      "article-secure/store-59d4594c65-xbl74/store": "sha256:dd62acf75876efb40df4749dcaa4c7fe9b329dd154471caeff4ccee348dea42a"
     }
   }
 }
