@@ -9,12 +9,13 @@
 
 ```bash
 python3 -m unittest discover -s tests -v
-python3 scripts/check_evidence.py --require-controls
+python3 scripts/check_evidence.py --require-controls --compare-control-rules
 sha256sum --strict -c --quiet MANIFEST.sha256
 ```
 
 Аудитор JSON пересчитывает исходы, обнаруживает пропуски и дубли, сверяет хеши
 сценариев и проверяет, что контрольная серия относится к этому основному запуску.
+Сравнение правил выводит число ошибочных подтверждений и номера пар.
 
 ## Новый сбор
 
