@@ -18,6 +18,24 @@ class ControlEvidenceTest(unittest.TestCase):
         self.assertEqual(audit(self.document), {'not_confirmed': 3 * self.document['metadata']['repeats'],
                                                  'inconclusive': 2 * self.document['metadata']['repeats']})
 
+    def test_comparison_identifies_the_false_confirmations_by_rule(self):
+        baseline = check_bundle(ROOT, require_controls=True)[1]
+        self.assertNotIn("rule_comparison", baseline)
+        comparison = check_bundle(ROOT, compare_rules=True)[1]["rule_comparison"]
+        startup_errors = [row["id"] for row in self.document["pairs"]
+                          if row["factor"] == "control_missing_entrypoint"]
+        invalid_objects = [row["id"] for row in self.document["pairs"]
+                           if row["factor"] == "control_admission_invalid"]
+        self.assertEqual(comparison, {
+            "controlled_failure": {
+                "false_confirmations": 10, "pair_ids": sorted(startup_errors + invalid_objects),
+            },
+            "controlled_failure_with_reference": {
+                "false_confirmations": 5, "pair_ids": startup_errors,
+            },
+            "source_audit": {"false_confirmations": 0, "pair_ids": []},
+        })
+
     def test_startup_failure_cannot_be_relabelled_as_security_effect(self):
         row = next(r for r in self.document['pairs'] if r['factor'] == 'control_missing_entrypoint')
         row['controlled']['allowed'] = False
@@ -48,6 +66,8 @@ class ControlEvidenceTest(unittest.TestCase):
             self.assertEqual(len(check_bundle(root)), 1)
             with self.assertRaisesRegex(ValueError, "control series is missing"):
                 check_bundle(root, require_controls=True)
+            with self.assertRaisesRegex(ValueError, "control series is missing"):
+                check_bundle(root, compare_rules=True)
 
 
 if __name__ == '__main__':

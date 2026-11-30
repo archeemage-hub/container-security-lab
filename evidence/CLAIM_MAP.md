@@ -5,6 +5,7 @@
 | Исходный набор выполнен до и после опытов | validation-before-research/checks.json и checks.json: passed=total=41 | Функциональные проверки, не доля защищённости |
 | Итоговая серия содержит 65 пар | research/results.json: pairs, metadata.repeats=5, summary | 13 условий; один локальный узел |
 | Дополнительные контроли: 15 not_confirmed, 10 inconclusive | controls/results.json, experiments/CONTROL_PROTOCOL.md | Пять специально заданных условий, отдельно от основных 65 |
+| На контрольных парах три правила дают 10, 5 и 0 ошибочных подтверждений | `python3 scripts/check_evidence.py --compare-control-rules`, `rule_comparison.*.pair_ids` указывает записи в controls/results.json | 25 контрольных пар, без оценки доли ошибок на других стендах |
 | Восемь несогласованностей выявлены новой версией и пропущены прежней | auditor-comparison.json, auditor-regression.log, auditor-baseline | Конечный набор регрессионных случаев, не универсальный детектор подмены |
 | Пройдены 24 программных теста | unit-tests.log, tests/ | Проверка правил и ожидания, отдельно от опытов Docker/Kubernetes |
 | Устойчивость готовности после DNS-сбоев | deployment-readiness.json, archive/preliminary-runs | Проверка GET; не гарантия доступности на любой инфраструктуре |

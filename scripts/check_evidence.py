@@ -69,9 +69,28 @@ def check_source_hashes(root, metadata, sources):
             raise ValueError("Evidence refers to a different revision of " + source)
 
 
-def check_bundle(root, *, require_controls=False):
+def compare_control_rules(rows):
+    """Compare two simple rules with the audited decisions on validated controls."""
+    results = {
+        "controlled_failure": [],
+        "controlled_failure_with_reference": [],
+        "source_audit": [],
+    }
+    for row in rows:
+        controlled = row["controlled"]
+        if controlled.get("returncode", 0) != 0 or controlled["allowed"] is False:
+            results["controlled_failure"].append(row["id"])
+            if row["reference"]["allowed"] is True:
+                results["controlled_failure_with_reference"].append(row["id"])
+        if row["verdict"] == "confirmed":
+            results["source_audit"].append(row["id"])
+    return {rule: {"false_confirmations": len(ids), "pair_ids": ids}
+            for rule, ids in results.items()}
+
+
+def check_bundle(root, *, require_controls=False, compare_rules=False):
     controls_path = root / "evidence/controls/results.json"
-    if require_controls and not controls_path.is_file():
+    if (require_controls or compare_rules) and not controls_path.is_file():
         raise ValueError("The control series is missing: evidence/controls/results.json")
 
     main_bytes = (root / "evidence/research/results.json").read_bytes()
@@ -99,7 +118,10 @@ def check_bundle(root, *, require_controls=False):
         ("experiments/CONTROL_PROTOCOL.md", "protocol_sha256"),
         ("scripts/validate_controls.py", "runner_sha256"),
     ))
-    reports.append({"control_pairs": len(controls["pairs"]), "summary": audit(controls)})
+    control_report = {"control_pairs": len(controls["pairs"]), "summary": audit(controls)}
+    if compare_rules:
+        control_report["rule_comparison"] = compare_control_rules(controls["pairs"])
+    reports.append(control_report)
     return reports
 
 
@@ -107,9 +129,12 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--require-controls", action="store_true",
                         help="require the separate control series in a complete evidence bundle")
+    parser.add_argument("--compare-control-rules", action="store_true",
+                        help="report false confirmations and pair IDs for three rules on the controls")
     args = parser.parse_args()
     try:
-        reports = check_bundle(ROOT, require_controls=args.require_controls)
+        reports = check_bundle(ROOT, require_controls=args.require_controls,
+                               compare_rules=args.compare_control_rules)
     except (OSError, ValueError, KeyError) as error:
         parser.exit(1, f"Evidence check failed: {error}\n")
     for report in reports:
