@@ -1,0 +1,29 @@
+{
+  "command": [
+    "docker",
+    "run",
+    "--rm",
+    "--name",
+    "cslpub-20261109-seccomp-reproduction",
+    "--network",
+    "none",
+    "--memory",
+    "64m",
+    "--cpus",
+    "0.25",
+    "--pids-limit",
+    "32",
+    "--user",
+    "0:0",
+    "--security-opt",
+    "seccomp=<PROJECT_ROOT>/.runtime/research/deny-getpgid-test.json",
+    "--entrypoint",
+    "python",
+    "container-security-lab-probe:1.1.0",
+    "-c",
+    "import os,json;\ntry:\n r=os.getpgid(0);print(json.dumps({\"allowed\":True,\"result\":r}))\nexcept OSError as e:\n print(json.dumps({\"allowed\":False,\"errno\":e.errno,\"error\":e.strerror}))"
+  ],
+  "returncode": 0,
+  "stdout": "{\"allowed\": false, \"errno\": 1, \"error\": \"Operation not permitted\"}\n",
+  "stderr": ""
+}

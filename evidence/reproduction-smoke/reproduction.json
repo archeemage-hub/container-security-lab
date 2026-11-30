@@ -1,0 +1,15 @@
+{
+  "prefix": "csl-repro-6bf6ad83",
+  "ports": [
+    37347,
+    55727,
+    50109
+  ],
+  "repeats": 1,
+  "created_utc": "20261109T211933Z",
+  "process_exit_code": 0,
+  "functional_checks_passed": 41,
+  "paired_comparisons_confirmed": 13,
+  "containers_and_networks_removed": true,
+  "scope": "Integration smoke run; separate from the 65 publication pairs."
+}

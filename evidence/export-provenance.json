@@ -1,0 +1,123 @@
+{
+  "active_run": "20261109T222538Z-csl-repro-27d3458b",
+  "path_replacements": [
+    {
+      "source": "local run or workspace absolute path",
+      "replacement": "<PROJECT_ROOT>"
+    },
+    {
+      "source": "local run or workspace absolute path",
+      "replacement": "<PROJECT_ROOT>"
+    },
+    {
+      "source": "local run or workspace absolute path",
+      "replacement": "<PROJECT_ROOT>"
+    },
+    {
+      "source": "local run or workspace absolute path",
+      "replacement": "<PROJECT_ROOT>"
+    },
+    {
+      "source": "local run or workspace absolute path",
+      "replacement": "<PROJECT_ROOT>"
+    },
+    {
+      "source": "local run or workspace absolute path",
+      "replacement": "<WORKSPACE>"
+    },
+    {
+      "source": "local Python runtime absolute path",
+      "replacement": "<PYTHON_RUNTIME>"
+    }
+  ],
+  "changed_files": [
+    "archive/preliminary-runs/20261109T221617Z-csl-repro-06a48341/reproduction.json",
+    "archive/preliminary-runs/20261109T221617Z-csl-repro-06a48341/reproduction.log",
+    "archive/preliminary-runs/20261109T221818Z-csl-repro-57d69aea/reproduction.json",
+    "archive/preliminary-runs/20261109T221818Z-csl-repro-57d69aea/reproduction.log",
+    "archive/preliminary-runs/20261109T221957Z-csl-repro-e5bf22b1/reproduction.json",
+    "archive/preliminary-runs/20261109T221957Z-csl-repro-e5bf22b1/reproduction.log",
+    "archive/preliminary-runs/20261109T221957Z-csl-repro-e5bf22b1/research/results.json",
+    "reproduction.json",
+    "reproduction.log",
+    "research/results.json"
+  ],
+  "pre_export_sha256": {
+    "checks.json": "9880586044c65e4fb38d0fe9d97bb3556ac5bb6f1a591b481bdf27637b153f70",
+    "execution-note.json": "6b45c2df5f0a3a782c16eefee0b37480501667b52cb87c82e6eb97ac2a75d403",
+    "reproduction.log": "4ec1be69b9941511e91d568a6209853ba1c2a5fc0f100bda3ac6ad9f8a21847c",
+    "deployment-readiness.json": "b6117071e4e194fb5eabf09c709663b7f31dfa9233d2d48045d9d2076efd29f9",
+    "reproduction.json": "a2450db73db1d6811b19bc07d0e46bb69c46b790fb7fc0288fa62f189d3a3c15",
+    "application-probes.json": "d211437cd7677dd5167793286cd943698b221784b5d36eb309cb67382ea5e0df",
+    "environment.json": "63f68d86646495e318a812dc941b58659f987067582ce0b3ff71f7ac06a95023",
+    "runtime-snapshots.json": "591a7a1351d3f1022cf7093829cf5a62e8ac073f1bafecf15fa057cec8aa847c",
+    "research-pilot/results.json": "bc82305a94e2d4bc352268bca6b9a95a059eb29c0470f8551debe3659be42263",
+    "research-pilot/network-policies.json": "e1d243d7acfc90e5145a3968cb9a8a389ee4f8bbeda02ea08f2c43174e01c169",
+    "research-pilot/seccomp-reproduction.json": "28bd43c6239bef4e4ce0750a4997775b3b6616b1da32650512e8e4ecbd3cb922",
+    "validation-before-research/checks.json": "9880586044c65e4fb38d0fe9d97bb3556ac5bb6f1a591b481bdf27637b153f70",
+    "validation-before-research/deployment-readiness.json": "b6117071e4e194fb5eabf09c709663b7f31dfa9233d2d48045d9d2076efd29f9",
+    "validation-before-research/application-probes.json": "ffbf115b3bb85acce5e833e3c08322dab8e9633673f20b23de8a41005554408f",
+    "validation-before-research/environment.json": "f6fca10456ad85ed241977107654f75bab8e80396fafd0c554f1972d81cc59f0",
+    "validation-before-research/runtime-snapshots.json": "591a7a1351d3f1022cf7093829cf5a62e8ac073f1bafecf15fa057cec8aa847c",
+    "controls/results.json": "4af4e51f2b0ee12affe522a81ef1c600b029911af94f888ab5d47570723eeec0",
+    "research/results.json": "623cbab82fe008f92d73423f63b3cfcea3f4bb4a5356c5602b4d25fb29283541",
+    "research/network-policies.json": "e1d243d7acfc90e5145a3968cb9a8a389ee4f8bbeda02ea08f2c43174e01c169",
+    "reproduction-smoke/checks.json": "9880586044c65e4fb38d0fe9d97bb3556ac5bb6f1a591b481bdf27637b153f70",
+    "reproduction-smoke/reproduction.json": "858e473925afee24a55f5856ae8a43ae5c9ab2a2b7f045e54522675d1074ee08",
+    "reproduction-smoke/environment.json": "4628424ad89a786429419b7c76d166eebdf45989d7e5420471871fd74ee533d8",
+    "reproduction-smoke/runtime-snapshots.json": "591a7a1351d3f1022cf7093829cf5a62e8ac073f1bafecf15fa057cec8aa847c",
+    "archive/v1.1.0/checks.json": "9880586044c65e4fb38d0fe9d97bb3556ac5bb6f1a591b481bdf27637b153f70",
+    "archive/v1.1.0/environment.json": "99a615c87fcb62bc85f03d5e717dd5471655fb74d38d5bbb48e17ee50b8d6253",
+    "archive/v1.1.0/runtime-snapshots.json": "591a7a1351d3f1022cf7093829cf5a62e8ac073f1bafecf15fa057cec8aa847c",
+    "archive/v1.0.2/checks.json": "9880586044c65e4fb38d0fe9d97bb3556ac5bb6f1a591b481bdf27637b153f70",
+    "archive/v1.0.2/environment.json": "bd97f0333cc380bc95d323fed16fd8d20a818dc59e1094fd15138dbc195bbd8c",
+    "archive/v1.0.2/runtime-snapshots.json": "591a7a1351d3f1022cf7093829cf5a62e8ac073f1bafecf15fa057cec8aa847c",
+    "archive/v1.1.0/validation-before-research/checks.json": "9880586044c65e4fb38d0fe9d97bb3556ac5bb6f1a591b481bdf27637b153f70",
+    "archive/v1.1.0/validation-before-research/environment.json": "667abbb2d4c30d49bf2a17223de00fb63767ce6babd07e3f2d4340d17f087b6f",
+    "archive/v1.1.0/validation-before-research/runtime-snapshots.json": "591a7a1351d3f1022cf7093829cf5a62e8ac073f1bafecf15fa057cec8aa847c",
+    "archive/v1.1.0/research/results.json": "bc7d71fdfab956d1e440f215bea6a71b20ff1a372c877db1d009ede7efc57679",
+    "archive/v1.1.0/research/network-policies.json": "e1d243d7acfc90e5145a3968cb9a8a389ee4f8bbeda02ea08f2c43174e01c169",
+    "archive/preliminary-runs/20261109T221617Z-csl-repro-06a48341/checks.json": "b0f47c5989553489027c6c9dd183843db13939b29fb40a4fc896a46d33698d5a",
+    "archive/preliminary-runs/20261109T221617Z-csl-repro-06a48341/reproduction.log": "911bf59d934a31f7cedb64df216e1638d8e3d36f49d8bcdc1582e8d00060dd2d",
+    "archive/preliminary-runs/20261109T221617Z-csl-repro-06a48341/reproduction.json": "c944ff74b0a6cd44b3deb9de766bf2baf7e01af68feaee071040e55da73f79b9",
+    "archive/preliminary-runs/20261109T221617Z-csl-repro-06a48341/environment.json": "b01140ba33e7577a69a3e7eb13c02ce2d71c318be9636558f4f4e1c56455addc",
+    "archive/preliminary-runs/20261109T221617Z-csl-repro-06a48341/runtime-snapshots.json": "591a7a1351d3f1022cf7093829cf5a62e8ac073f1bafecf15fa057cec8aa847c",
+    "archive/preliminary-runs/20261109T221818Z-csl-repro-57d69aea/checks.json": "54bc12bba6de4be293d3f3f418860abecd65cd154ed7e20dabdd5cbc0393b9c1",
+    "archive/preliminary-runs/20261109T221818Z-csl-repro-57d69aea/reproduction.log": "9c10fc724828f5071072e9216bc586e0d627a71a3742f2969f536ec0a3d80c3a",
+    "archive/preliminary-runs/20261109T221818Z-csl-repro-57d69aea/reproduction.json": "f12fdf37cb1cbcc6f5a9143603561f2c495b2d71d6250f4c040df58d63e58988",
+    "archive/preliminary-runs/20261109T221818Z-csl-repro-57d69aea/application-probes.json": "308861c8ad6b01dd70f8cfd0763462dac39cb99b020d91382e4d44d73fb8ce69",
+    "archive/preliminary-runs/20261109T221818Z-csl-repro-57d69aea/environment.json": "e4a3a3cbbd8c997336e4d2989d47dd5f7a9db19b48e259f0ba88b513c34b0fce",
+    "archive/preliminary-runs/20261109T221818Z-csl-repro-57d69aea/runtime-snapshots.json": "591a7a1351d3f1022cf7093829cf5a62e8ac073f1bafecf15fa057cec8aa847c",
+    "archive/preliminary-runs/20261109T221957Z-csl-repro-e5bf22b1/checks.json": "9880586044c65e4fb38d0fe9d97bb3556ac5bb6f1a591b481bdf27637b153f70",
+    "archive/preliminary-runs/20261109T221957Z-csl-repro-e5bf22b1/reproduction.log": "e3a60dc9d682e6711d31707475a24b18059268d6de3e3cec324dfe830936466f",
+    "archive/preliminary-runs/20261109T221957Z-csl-repro-e5bf22b1/deployment-readiness.json": "5cd5e6e4e1366178735ba3a23827b78c7ab20ac22478fbb3313f382b7ee52493",
+    "archive/preliminary-runs/20261109T221957Z-csl-repro-e5bf22b1/reproduction.json": "c702aa7f7afbbc1c830fe8f3f7bf33d9c3393e39fa3ac5a011f37f02f25167dd",
+    "archive/preliminary-runs/20261109T221957Z-csl-repro-e5bf22b1/application-probes.json": "d211437cd7677dd5167793286cd943698b221784b5d36eb309cb67382ea5e0df",
+    "archive/preliminary-runs/20261109T221957Z-csl-repro-e5bf22b1/environment.json": "99985ff6aa7d5f2c5038a1281b84033d07a56e803d907a63f525aa9a80483317",
+    "archive/preliminary-runs/20261109T221957Z-csl-repro-e5bf22b1/runtime-snapshots.json": "591a7a1351d3f1022cf7093829cf5a62e8ac073f1bafecf15fa057cec8aa847c",
+    "archive/preliminary-runs/20261109T221957Z-csl-repro-e5bf22b1/controls/results.json": "4123a4603821579f9ff38d758cc656935ca0aa38cd776964d82c9a378b60696f",
+    "archive/preliminary-runs/20261109T221957Z-csl-repro-e5bf22b1/research/results.json": "3b104f5453999d8e15f2388e63152226899f734cad3e8cc7e652db3f7463d71a",
+    "archive/preliminary-runs/20261109T221957Z-csl-repro-e5bf22b1/research/network-policies.json": "e1d243d7acfc90e5145a3968cb9a8a389ee4f8bbeda02ea08f2c43174e01c169",
+    "reproduction-smoke/research/results.json": "5c50547770b6d670ddf793620b8b8143cfa4174f7c8d0989b265310476308ec8",
+    "reproduction-smoke/research/network-policies.json": "e1d243d7acfc90e5145a3968cb9a8a389ee4f8bbeda02ea08f2c43174e01c169"
+  },
+  "note": "Observation values, response text except absolute workspace paths, timestamps and verdicts are unchanged. Original raw data remain in the local run directories. Hashes establish integrity, not independent provenance.",
+  "environment_redaction_1_2_1": {
+    "fields": [
+      "machineID",
+      "systemUUID",
+      "bootID"
+    ],
+    "pre_redaction_sha256": {
+      "archive/preliminary-runs/20261109T221617Z-csl-repro-06a48341/environment.json": "b01140ba33e7577a69a3e7eb13c02ce2d71c318be9636558f4f4e1c56455addc",
+      "archive/preliminary-runs/20261109T221818Z-csl-repro-57d69aea/environment.json": "e4a3a3cbbd8c997336e4d2989d47dd5f7a9db19b48e259f0ba88b513c34b0fce",
+      "archive/preliminary-runs/20261109T221957Z-csl-repro-e5bf22b1/environment.json": "99985ff6aa7d5f2c5038a1281b84033d07a56e803d907a63f525aa9a80483317",
+      "archive/v1.0.2/environment.json": "bd97f0333cc380bc95d323fed16fd8d20a818dc59e1094fd15138dbc195bbd8c",
+      "archive/v1.1.0/environment.json": "99a615c87fcb62bc85f03d5e717dd5471655fb74d38d5bbb48e17ee50b8d6253",
+      "archive/v1.1.0/validation-before-research/environment.json": "667abbb2d4c30d49bf2a17223de00fb63767ce6babd07e3f2d4340d17f087b6f",
+      "environment.json": "63f68d86646495e318a812dc941b58659f987067582ce0b3ff71f7ac06a95023",
+      "reproduction-smoke/environment.json": "4628424ad89a786429419b7c76d166eebdf45989d7e5420471871fd74ee533d8",
+      "validation-before-research/environment.json": "f6fca10456ad85ed241977107654f75bab8e80396fafd0c554f1972d81cc59f0"
+    }
+  }
+}

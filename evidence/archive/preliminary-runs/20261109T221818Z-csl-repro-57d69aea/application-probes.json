@@ -1,0 +1,50 @@
+{
+  "article-baseline": {
+    "before": {
+      "reachable": false,
+      "error_type": "URLError",
+      "error": "<urlopen error [Errno -3] Temporary failure in name resolution>"
+    },
+    "create": {
+      "reachable": false,
+      "error_type": "URLError",
+      "error": "<urlopen error [Errno -3] Temporary failure in name resolution>"
+    },
+    "after": {
+      "reachable": false,
+      "error_type": "URLError",
+      "error": "<urlopen error [Errno -2] Name or service not known>"
+    }
+  },
+  "article-secure": {
+    "before": {
+      "reachable": true,
+      "status": 200,
+      "payload": {
+        "notes": [],
+        "count": 0
+      }
+    },
+    "create": {
+      "reachable": true,
+      "status": 201,
+      "payload": {
+        "id": 1,
+        "text": "Container security experiment"
+      }
+    },
+    "after": {
+      "reachable": true,
+      "status": 200,
+      "payload": {
+        "notes": [
+          {
+            "id": 1,
+            "text": "Container security experiment"
+          }
+        ],
+        "count": 1
+      }
+    }
+  }
+}

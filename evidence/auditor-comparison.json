@@ -1,0 +1,15 @@
+{
+  "baseline_sha256": "295e002b5268fa0c677bb48cbb8f8cfcfd7c2b48188d92cf8038cd7fbdf33aa4",
+  "runs": {
+    "1.1.0": {
+      "tests": 8,
+      "failures": 8,
+      "errors": 0
+    },
+    "1.2.0": {
+      "tests": 8,
+      "failures": 0,
+      "errors": 0
+    }
+  }
+}

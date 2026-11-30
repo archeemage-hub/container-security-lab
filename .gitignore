@@ -1,4 +1,5 @@
 .runtime/
+publication/
 __pycache__/
 *.pyc
 *.tar

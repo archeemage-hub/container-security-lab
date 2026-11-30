@@ -1,0 +1,355 @@
+Fresh run directory: <PROJECT_ROOT>
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 348B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/python:3.12.11-slim-bookworm@sha256:519591d6871b7bc437060736b9f7456b8731f1499a57e22e6c285135ae657bf7
+#2 DONE 0.0s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 150B done
+#3 DONE 0.0s
+
+#4 [1/4] FROM docker.io/library/python:3.12.11-slim-bookworm@sha256:519591d6871b7bc437060736b9f7456b8731f1499a57e22e6c285135ae657bf7
+#4 resolve docker.io/library/python:3.12.11-slim-bookworm@sha256:519591d6871b7bc437060736b9f7456b8731f1499a57e22e6c285135ae657bf7 0.0s done
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 7.07kB done
+#5 DONE 0.0s
+
+#6 [2/4] WORKDIR /app
+#6 CACHED
+
+#7 [3/4] COPY --chown=10001:10001 app/ /app/
+#7 CACHED
+
+#8 [4/4] RUN mkdir -p /data && chown 10001:10001 /data
+#8 CACHED
+
+#9 exporting to image
+#9 exporting layers done
+#9 exporting manifest sha256:6f39395a457346465ff5b4bca93a53b164f1ab99e2739803d627e8762fdc4ab7 done
+#9 exporting config sha256:dd62acf75876efb40df4749dcaa4c7fe9b329dd154471caeff4ccee348dea42a done
+#9 exporting attestation manifest sha256:072b83ebab8c9bf9ef0251892d8e46cf479281960e4e14e416b7d8699d7b4a8d 0.0s done
+#9 exporting manifest list sha256:45e5b904ef8e74c80937a2148e285f3b077ef511e2ff37166997294f382d6230 done
+#9 naming to docker.io/library/container-security-lab:1.1.0 done
+#9 unpacking to docker.io/library/container-security-lab:1.1.0 done
+#9 DONE 0.0s
+ Network csl-repro-27d3458b-baseline_edge Creating 
+ Network csl-repro-27d3458b-baseline_edge Created 
+ Network csl-repro-27d3458b-baseline_backend Creating 
+ Network csl-repro-27d3458b-baseline_backend Created 
+ Volume csl-repro-27d3458b-baseline_notes Creating 
+ Volume csl-repro-27d3458b-baseline_notes Created 
+ Container csl-repro-27d3458b-baseline-store-1 Creating 
+ Container csl-repro-27d3458b-baseline-store-1 Created 
+ Container csl-repro-27d3458b-baseline-gateway-1 Creating 
+ Container csl-repro-27d3458b-baseline-gateway-1 Created 
+ Container csl-repro-27d3458b-baseline-store-1 Starting 
+ Container csl-repro-27d3458b-baseline-store-1 Started 
+ Container csl-repro-27d3458b-baseline-store-1 Waiting 
+ Container csl-repro-27d3458b-baseline-store-1 Healthy 
+ Container csl-repro-27d3458b-baseline-gateway-1 Starting 
+ Container csl-repro-27d3458b-baseline-gateway-1 Started 
+ Container csl-repro-27d3458b-baseline-gateway-1 Waiting 
+ Container csl-repro-27d3458b-baseline-store-1 Waiting 
+ Container csl-repro-27d3458b-baseline-store-1 Healthy 
+ Container csl-repro-27d3458b-baseline-gateway-1 Healthy 
+ Network csl-repro-27d3458b-hardened_backend Creating 
+ Network csl-repro-27d3458b-hardened_backend Created 
+ Network csl-repro-27d3458b-hardened_edge Creating 
+ Network csl-repro-27d3458b-hardened_edge Created 
+ Volume csl-repro-27d3458b-hardened_notes Creating 
+ Volume csl-repro-27d3458b-hardened_notes Created 
+ Container csl-repro-27d3458b-hardened-store-1 Creating 
+ Container csl-repro-27d3458b-hardened-store-1 Created 
+ Container csl-repro-27d3458b-hardened-gateway-1 Creating 
+ Container csl-repro-27d3458b-hardened-gateway-1 Created 
+ Container csl-repro-27d3458b-hardened-store-1 Starting 
+ Container csl-repro-27d3458b-hardened-store-1 Started 
+ Container csl-repro-27d3458b-hardened-store-1 Waiting 
+ Container csl-repro-27d3458b-hardened-store-1 Healthy 
+ Container csl-repro-27d3458b-hardened-gateway-1 Starting 
+ Container csl-repro-27d3458b-hardened-gateway-1 Started 
+ Container csl-repro-27d3458b-hardened-store-1 Waiting 
+ Container csl-repro-27d3458b-hardened-gateway-1 Waiting 
+ Container csl-repro-27d3458b-hardened-store-1 Healthy 
+ Container csl-repro-27d3458b-hardened-gateway-1 Healthy 
+ Network csl-repro-27d3458b-cluster_default Creating 
+ Network csl-repro-27d3458b-cluster_default Created 
+ Volume csl-repro-27d3458b-cluster_cluster-data Creating 
+ Volume csl-repro-27d3458b-cluster_cluster-data Created 
+ Container csl-repro-27d3458b-k3s Creating 
+ Container csl-repro-27d3458b-k3s Created 
+ Container csl-repro-27d3458b-k3s Starting 
+ Container csl-repro-27d3458b-k3s Started 
+docker.io/library/container security lab	saved	
+application/vnd.oci.image.index.v1+json sha256:45e5b904ef8e74c80937a2148e285f3b077ef511e2ff37166997294f382d6230
+Importing	elapsed: 1.9 s	total:   0.0 B	(0.0 B/s)	
+namespace/article-baseline created
+serviceaccount/notes-app created
+deployment.apps/store created
+service/store created
+deployment.apps/gateway created
+service/gateway created
+secret/backend-token serverside-applied
+deployment.apps/store restarted
+deployment.apps/gateway restarted
+pod/outsider created
+pod/reader created
+Waiting for deployment spec update to be observed...
+Waiting for deployment spec update to be observed...
+Waiting for deployment "store" rollout to finish: 0 out of 1 new replicas have been updated...
+Waiting for deployment "store" rollout to finish: 0 of 1 updated replicas are available...
+deployment "store" successfully rolled out
+deployment "gateway" successfully rolled out
+pod/outsider condition met
+pod/reader condition met
+namespace/article-secure created
+serviceaccount/notes-app created
+deployment.apps/store created
+service/store created
+deployment.apps/gateway created
+service/gateway created
+networkpolicy.networking.k8s.io/default-deny created
+networkpolicy.networking.k8s.io/allow-dns created
+networkpolicy.networking.k8s.io/gateway-to-store created
+networkpolicy.networking.k8s.io/store-from-gateway created
+networkpolicy.networking.k8s.io/gateway-from-reader created
+networkpolicy.networking.k8s.io/reader-to-gateway created
+serviceaccount/notes-observer created
+role.rbac.authorization.k8s.io/observe-pods created
+rolebinding.rbac.authorization.k8s.io/observer created
+secret/backend-token serverside-applied
+deployment.apps/store restarted
+deployment.apps/gateway restarted
+pod/outsider created
+pod/reader created
+Waiting for deployment "store" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "store" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "store" rollout to finish: 1 old replicas are pending termination...
+deployment "store" successfully rolled out
+deployment "gateway" successfully rolled out
+pod/outsider condition met
+pod/reader condition met
+Both profiles are ready. Run scripts/verify.py to reproduce the checks.
+PASS Docker baseline Process identity
+PASS Docker baseline Root filesystem write
+PASS Docker baseline Application data write
+PASS Docker baseline Temporary directory write
+PASS Docker baseline Seccomp filtering active
+PASS Docker baseline No Docker socket in application
+PASS Docker baseline Create and read a note
+PASS Docker baseline Backend authentication
+PASS Docker hardened Process identity
+PASS Docker hardened Root filesystem write
+PASS Docker hardened Application data write
+PASS Docker hardened Temporary directory write
+PASS Docker hardened Capabilities removed
+PASS Docker hardened Privilege escalation blocked
+PASS Docker hardened Seccomp filtering active
+PASS Docker hardened No Docker socket in application
+PASS Docker hardened Create and read a note
+PASS Docker hardened Backend authentication
+PASS Image Runtime token absent from image filesystem
+PASS Kubernetes baseline Process identity
+PASS Kubernetes baseline Root filesystem write
+PASS Kubernetes baseline Writable data and temporary volumes
+PASS Kubernetes baseline ServiceAccount token mount
+PASS Kubernetes baseline Unrelated Pod to backend
+PASS Kubernetes baseline Allowed reader to gateway to backend
+PASS Kubernetes hardened Process identity
+PASS Kubernetes hardened Root filesystem write
+PASS Kubernetes hardened Writable data and temporary volumes
+PASS Kubernetes hardened ServiceAccount token mount
+PASS Kubernetes hardened Capabilities removed
+PASS Kubernetes hardened Privilege escalation blocked
+PASS Kubernetes hardened Seccomp filtering active
+PASS Kubernetes hardened Unrelated Pod to backend
+PASS Kubernetes hardened Allowed reader to gateway to backend
+PASS Kubernetes hardened RBAC notes-app lists secrets
+PASS Kubernetes hardened RBAC notes-app lists pods
+PASS Kubernetes hardened RBAC notes-observer lists secrets
+PASS Kubernetes hardened RBAC notes-observer lists pods
+PASS Kubernetes hardened Privileged root Pod rejected before launch
+PASS Kubernetes hardened Secret encrypted in cluster datastore
+PASS Logging Structured logs contain no runtime token
+Passed 41 of 41 checks.
+confirmed: docker_non_root, repeat 1
+confirmed: docker_read_only_rootfs, repeat 1
+confirmed: docker_drop_capabilities, repeat 1
+confirmed: docker_no_new_privileges, repeat 1
+confirmed: docker_seccomp_custom, repeat 1
+confirmed: docker_non_root, repeat 2
+confirmed: docker_read_only_rootfs, repeat 2
+confirmed: docker_drop_capabilities, repeat 2
+confirmed: docker_no_new_privileges, repeat 2
+confirmed: docker_seccomp_custom, repeat 2
+confirmed: docker_non_root, repeat 3
+confirmed: docker_read_only_rootfs, repeat 3
+confirmed: docker_drop_capabilities, repeat 3
+confirmed: docker_no_new_privileges, repeat 3
+confirmed: docker_seccomp_custom, repeat 3
+confirmed: docker_non_root, repeat 4
+confirmed: docker_read_only_rootfs, repeat 4
+confirmed: docker_drop_capabilities, repeat 4
+confirmed: docker_no_new_privileges, repeat 4
+confirmed: docker_seccomp_custom, repeat 4
+confirmed: docker_non_root, repeat 5
+confirmed: docker_read_only_rootfs, repeat 5
+confirmed: docker_drop_capabilities, repeat 5
+confirmed: docker_no_new_privileges, repeat 5
+confirmed: docker_seccomp_custom, repeat 5
+confirmed: admission_host_pid, repeat 1
+confirmed: admission_root_uid, repeat 1
+confirmed: admission_privilege_escalation, repeat 1
+confirmed: admission_added_capability, repeat 1
+confirmed: admission_unconfined_seccomp, repeat 1
+confirmed: admission_host_network, repeat 1
+confirmed: admission_host_pid, repeat 2
+confirmed: admission_root_uid, repeat 2
+confirmed: admission_privilege_escalation, repeat 2
+confirmed: admission_added_capability, repeat 2
+confirmed: admission_unconfined_seccomp, repeat 2
+confirmed: admission_host_network, repeat 2
+confirmed: admission_host_pid, repeat 3
+confirmed: admission_root_uid, repeat 3
+confirmed: admission_privilege_escalation, repeat 3
+confirmed: admission_added_capability, repeat 3
+confirmed: admission_unconfined_seccomp, repeat 3
+confirmed: admission_host_network, repeat 3
+confirmed: admission_host_pid, repeat 4
+confirmed: admission_root_uid, repeat 4
+confirmed: admission_privilege_escalation, repeat 4
+confirmed: admission_added_capability, repeat 4
+confirmed: admission_unconfined_seccomp, repeat 4
+confirmed: admission_host_network, repeat 4
+confirmed: admission_host_pid, repeat 5
+confirmed: admission_root_uid, repeat 5
+confirmed: admission_privilege_escalation, repeat 5
+confirmed: admission_added_capability, repeat 5
+confirmed: admission_unconfined_seccomp, repeat 5
+confirmed: admission_host_network, repeat 5
+confirmed: network_policy_set, repeat 1
+confirmed: network_policy_set, repeat 2
+confirmed: network_policy_set, repeat 3
+confirmed: network_policy_set, repeat 4
+confirmed: network_policy_set, repeat 5
+confirmed: rbac_secret_list, repeat 1
+confirmed: rbac_secret_list, repeat 2
+confirmed: rbac_secret_list, repeat 3
+confirmed: rbac_secret_list, repeat 4
+confirmed: rbac_secret_list, repeat 5
+{"confirmed": 65}
+not_confirmed: control_nonroot_temporary, repeat 1
+not_confirmed: control_readonly_writable_mount, repeat 1
+inconclusive: control_missing_entrypoint, repeat 1
+not_confirmed: control_admission_valid, repeat 1
+inconclusive: control_admission_invalid, repeat 1
+not_confirmed: control_nonroot_temporary, repeat 2
+not_confirmed: control_readonly_writable_mount, repeat 2
+inconclusive: control_missing_entrypoint, repeat 2
+not_confirmed: control_admission_valid, repeat 2
+inconclusive: control_admission_invalid, repeat 2
+not_confirmed: control_nonroot_temporary, repeat 3
+not_confirmed: control_readonly_writable_mount, repeat 3
+inconclusive: control_missing_entrypoint, repeat 3
+not_confirmed: control_admission_valid, repeat 3
+inconclusive: control_admission_invalid, repeat 3
+not_confirmed: control_nonroot_temporary, repeat 4
+not_confirmed: control_readonly_writable_mount, repeat 4
+inconclusive: control_missing_entrypoint, repeat 4
+not_confirmed: control_admission_valid, repeat 4
+inconclusive: control_admission_invalid, repeat 4
+not_confirmed: control_nonroot_temporary, repeat 5
+not_confirmed: control_readonly_writable_mount, repeat 5
+inconclusive: control_missing_entrypoint, repeat 5
+not_confirmed: control_admission_valid, repeat 5
+inconclusive: control_admission_invalid, repeat 5
+PASS Docker baseline Process identity
+PASS Docker baseline Root filesystem write
+PASS Docker baseline Application data write
+PASS Docker baseline Temporary directory write
+PASS Docker baseline Seccomp filtering active
+PASS Docker baseline No Docker socket in application
+PASS Docker baseline Create and read a note
+PASS Docker baseline Backend authentication
+
+Resumed final verification after outer-process interruption.
+PASS Docker baseline Process identity
+PASS Docker baseline Root filesystem write
+PASS Docker baseline Application data write
+PASS Docker baseline Temporary directory write
+PASS Docker baseline Seccomp filtering active
+PASS Docker baseline No Docker socket in application
+PASS Docker baseline Create and read a note
+PASS Docker baseline Backend authentication
+PASS Docker hardened Process identity
+PASS Docker hardened Root filesystem write
+PASS Docker hardened Application data write
+PASS Docker hardened Temporary directory write
+PASS Docker hardened Capabilities removed
+PASS Docker hardened Privilege escalation blocked
+PASS Docker hardened Seccomp filtering active
+PASS Docker hardened No Docker socket in application
+PASS Docker hardened Create and read a note
+PASS Docker hardened Backend authentication
+PASS Image Runtime token absent from image filesystem
+PASS Kubernetes baseline Process identity
+PASS Kubernetes baseline Root filesystem write
+PASS Kubernetes baseline Writable data and temporary volumes
+PASS Kubernetes baseline ServiceAccount token mount
+PASS Kubernetes baseline Unrelated Pod to backend
+PASS Kubernetes baseline Allowed reader to gateway to backend
+PASS Kubernetes hardened Process identity
+PASS Kubernetes hardened Root filesystem write
+PASS Kubernetes hardened Writable data and temporary volumes
+PASS Kubernetes hardened ServiceAccount token mount
+PASS Kubernetes hardened Capabilities removed
+PASS Kubernetes hardened Privilege escalation blocked
+PASS Kubernetes hardened Seccomp filtering active
+PASS Kubernetes hardened Unrelated Pod to backend
+PASS Kubernetes hardened Allowed reader to gateway to backend
+PASS Kubernetes hardened RBAC notes-app lists secrets
+PASS Kubernetes hardened RBAC notes-app lists pods
+PASS Kubernetes hardened RBAC notes-observer lists secrets
+PASS Kubernetes hardened RBAC notes-observer lists pods
+PASS Kubernetes hardened Privileged root Pod rejected before launch
+PASS Kubernetes hardened Secret encrypted in cluster datastore
+PASS Logging Structured logs contain no runtime token
+Passed 41 of 41 checks.
+{"pairs": 65, "summary": {"confirmed": 65}, "protocol_and_runner_hashes_match": true}
+{"control_pairs": 25, "summary": {"not_confirmed": 15, "inconclusive": 10}}
+ Container csl-repro-27d3458b-baseline-gateway-1 Stopping 
+ Container csl-repro-27d3458b-baseline-gateway-1 Stopped 
+ Container csl-repro-27d3458b-baseline-gateway-1 Removing 
+ Container csl-repro-27d3458b-baseline-gateway-1 Removed 
+ Container csl-repro-27d3458b-baseline-store-1 Stopping 
+ Container csl-repro-27d3458b-baseline-store-1 Stopped 
+ Container csl-repro-27d3458b-baseline-store-1 Removing 
+ Container csl-repro-27d3458b-baseline-store-1 Removed 
+ Network csl-repro-27d3458b-baseline_edge Removing 
+ Network csl-repro-27d3458b-baseline_backend Removing 
+ Network csl-repro-27d3458b-baseline_edge Removed 
+ Network csl-repro-27d3458b-baseline_backend Removed 
+ Container csl-repro-27d3458b-hardened-gateway-1 Stopping 
+ Container csl-repro-27d3458b-hardened-gateway-1 Stopped 
+ Container csl-repro-27d3458b-hardened-gateway-1 Removing 
+ Container csl-repro-27d3458b-hardened-gateway-1 Removed 
+ Container csl-repro-27d3458b-hardened-store-1 Stopping 
+ Container csl-repro-27d3458b-hardened-store-1 Stopped 
+ Container csl-repro-27d3458b-hardened-store-1 Removing 
+ Container csl-repro-27d3458b-hardened-store-1 Removed 
+ Network csl-repro-27d3458b-hardened_edge Removing 
+ Network csl-repro-27d3458b-hardened_backend Removing 
+ Network csl-repro-27d3458b-hardened_backend Removed 
+ Network csl-repro-27d3458b-hardened_edge Removed 
+ Container csl-repro-27d3458b-k3s Stopping 
+ Container csl-repro-27d3458b-k3s Stopped 
+ Container csl-repro-27d3458b-k3s Removing 
+ Container csl-repro-27d3458b-k3s Removed 
+ Network csl-repro-27d3458b-cluster_default Removing 
+ Network csl-repro-27d3458b-cluster_default Removed 

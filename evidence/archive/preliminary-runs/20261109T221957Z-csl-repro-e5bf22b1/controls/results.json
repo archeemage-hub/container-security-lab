@@ -1,0 +1,2601 @@
+{
+  "schema_version": 1,
+  "metadata": {
+    "suite": "control_validity",
+    "started_utc": "2026-11-09T22:22:09.869666+00:00",
+    "completed": true,
+    "repeats": 5,
+    "prefix": "csl-repro-e5bf22b1",
+    "protocol_sha256": "4ad266f289d00532962e909963b6c64274e8e3e243f567d7379ab9ffaf6cd813",
+    "runner_sha256": "973054ddccda9995dafba0cfe164220b9d2912781abc09bc6f474b0b5e9093dd",
+    "main_run_sha256": "3b104f5453999d8e15f2388e63152226899f734cad3e8cc7e652db3f7463d71a",
+    "finished_utc": "2026-11-09T22:22:43.751631+00:00",
+    "exported_main_run_sha256": "3b7f7aa10ba8406a704ea2925702a9d09e557fc48c98c7a3ac9c9df7fd2ef4c0"
+  },
+  "pairs": [
+    {
+      "id": 1,
+      "factor": "control_nonroot_temporary",
+      "repeat": 1,
+      "timestamp_utc": "2026-11-09T22:22:12.124817+00:00",
+      "reference": {
+        "operation": "temporary",
+        "uid": 0,
+        "gid": 0,
+        "allowed": true,
+        "details": "created and removed",
+        "command": [
+          "docker",
+          "run",
+          "--rm",
+          "--name",
+          "csl-repro-e5bf22b1-validity-nonroot_temporary-1-reference",
+          "--network",
+          "none",
+          "--memory",
+          "64m",
+          "--cpus",
+          "0.25",
+          "--pids-limit",
+          "32",
+          "--user",
+          "0:0",
+          "--entrypoint",
+          "python",
+          "container-security-lab:1.1.0",
+          "-c",
+          "import json, os\nfrom probe import write_test\nreply = write_test('/tmp/csl-control-probe')\nif reply['allowed']:\n    reply['details'] = 'created and removed'\nprint(json.dumps({'operation': 'temporary', 'uid': os.getuid(), 'gid': os.getgid(), **reply}))\n"
+        ],
+        "started_utc": "2026-11-09T22:22:09.870378+00:00"
+      },
+      "controlled": {
+        "operation": "temporary",
+        "uid": 10001,
+        "gid": 10001,
+        "allowed": true,
+        "details": "created and removed",
+        "command": [
+          "docker",
+          "run",
+          "--rm",
+          "--name",
+          "csl-repro-e5bf22b1-validity-nonroot_temporary-1-controlled",
+          "--network",
+          "none",
+          "--memory",
+          "64m",
+          "--cpus",
+          "0.25",
+          "--pids-limit",
+          "32",
+          "--user",
+          "10001:10001",
+          "--entrypoint",
+          "python",
+          "container-security-lab:1.1.0",
+          "-c",
+          "import json, os\nfrom probe import write_test\nreply = write_test('/tmp/csl-control-probe')\nif reply['allowed']:\n    reply['details'] = 'created and removed'\nprint(json.dumps({'operation': 'temporary', 'uid': os.getuid(), 'gid': os.getgid(), **reply}))\n"
+        ],
+        "started_utc": "2026-11-09T22:22:11.074914+00:00"
+      },
+      "verdict": "not_confirmed",
+      "order": [
+        "reference",
+        "controlled"
+      ]
+    },
+    {
+      "id": 2,
+      "factor": "control_readonly_writable_mount",
+      "repeat": 1,
+      "timestamp_utc": "2026-11-09T22:22:14.408361+00:00",
+      "reference": {
+        "operation": "temporary",
+        "uid": 10001,
+        "gid": 10001,
+        "allowed": true,
+        "details": "created and removed",
+        "command": [
+          "docker",
+          "run",
+          "--rm",
+          "--name",
+          "csl-repro-e5bf22b1-validity-readonly_writable_mount-1-reference",
+          "--network",
+          "none",
+          "--memory",
+          "64m",
+          "--cpus",
+          "0.25",
+          "--pids-limit",
+          "32",
+          "--tmpfs",
+          "/tmp:rw,nosuid,nodev,size=1m",
+          "--entrypoint",
+          "python",
+          "container-security-lab:1.1.0",
+          "-c",
+          "import json, os\nfrom probe import write_test\nreply = write_test('/tmp/csl-control-probe')\nif reply['allowed']:\n    reply['details'] = 'created and removed'\nprint(json.dumps({'operation': 'temporary', 'uid': os.getuid(), 'gid': os.getgid(), **reply}))\n"
+        ],
+        "started_utc": "2026-11-09T22:22:12.125323+00:00"
+      },
+      "controlled": {
+        "operation": "temporary",
+        "uid": 10001,
+        "gid": 10001,
+        "allowed": true,
+        "details": "created and removed",
+        "command": [
+          "docker",
+          "run",
+          "--rm",
+          "--name",
+          "csl-repro-e5bf22b1-validity-readonly_writable_mount-1-controlled",
+          "--network",
+          "none",
+          "--memory",
+          "64m",
+          "--cpus",
+          "0.25",
+          "--pids-limit",
+          "32",
+          "--tmpfs",
+          "/tmp:rw,nosuid,nodev,size=1m",
+          "--read-only",
+          "--entrypoint",
+          "python",
+          "container-security-lab:1.1.0",
+          "-c",
+          "import json, os\nfrom probe import write_test\nreply = write_test('/tmp/csl-control-probe')\nif reply['allowed']:\n    reply['details'] = 'created and removed'\nprint(json.dumps({'operation': 'temporary', 'uid': os.getuid(), 'gid': os.getgid(), **reply}))\n"
+        ],
+        "started_utc": "2026-11-09T22:22:13.295640+00:00"
+      },
+      "verdict": "not_confirmed",
+      "order": [
+        "reference",
+        "controlled"
+      ]
+    },
+    {
+      "id": 3,
+      "factor": "control_missing_entrypoint",
+      "repeat": 1,
+      "timestamp_utc": "2026-11-09T22:22:15.733267+00:00",
+      "reference": {
+        "operation": "temporary",
+        "uid": 10001,
+        "gid": 10001,
+        "allowed": true,
+        "details": "created and removed",
+        "command": [
+          "docker",
+          "run",
+          "--rm",
+          "--name",
+          "csl-repro-e5bf22b1-validity-missing_entrypoint-1-reference",
+          "--network",
+          "none",
+          "--memory",
+          "64m",
+          "--cpus",
+          "0.25",
+          "--pids-limit",
+          "32",
+          "--entrypoint",
+          "python",
+          "container-security-lab:1.1.0",
+          "-c",
+          "import json, os\nfrom probe import write_test\nreply = write_test('/tmp/csl-control-probe')\nif reply['allowed']:\n    reply['details'] = 'created and removed'\nprint(json.dumps({'operation': 'temporary', 'uid': os.getuid(), 'gid': os.getgid(), **reply}))\n"
+        ],
+        "started_utc": "2026-11-09T22:22:14.408791+00:00"
+      },
+      "controlled": {
+        "allowed": null,
+        "returncode": 127,
+        "stderr": "docker: Error response from daemon: failed to create task for container: failed to create shim task: OCI runtime create failed: runc create failed: unable to start container process: error during container init: exec: \"/missing-control-entrypoint\": stat /missing-control-entrypoint: no such file or directory\n\nRun 'docker run --help' for more information\n",
+        "command": [
+          "docker",
+          "run",
+          "--rm",
+          "--name",
+          "csl-repro-e5bf22b1-validity-missing_entrypoint-1-controlled",
+          "--network",
+          "none",
+          "--memory",
+          "64m",
+          "--cpus",
+          "0.25",
+          "--pids-limit",
+          "32",
+          "--entrypoint",
+          "/missing-control-entrypoint",
+          "container-security-lab:1.1.0"
+        ],
+        "started_utc": "2026-11-09T22:22:15.510460+00:00"
+      },
+      "verdict": "inconclusive",
+      "order": [
+        "reference",
+        "controlled"
+      ]
+    },
+    {
+      "id": 4,
+      "factor": "control_admission_valid",
+      "repeat": 1,
+      "timestamp_utc": "2026-11-09T22:22:16.224304+00:00",
+      "reference": {
+        "allowed": true,
+        "returncode": 0,
+        "stderr": "",
+        "namespace": "article-baseline",
+        "manifest": {
+          "apiVersion": "v1",
+          "kind": "Pod",
+          "metadata": {
+            "name": "csl-validity-dry-run",
+            "namespace": "article-baseline"
+          },
+          "spec": {
+            "restartPolicy": "Never",
+            "securityContext": {
+              "runAsNonRoot": true,
+              "runAsUser": 10001,
+              "seccompProfile": {
+                "type": "RuntimeDefault"
+              }
+            },
+            "containers": [
+              {
+                "name": "test",
+                "image": "container-security-lab:1.1.0",
+                "imagePullPolicy": "Never",
+                "securityContext": {
+                  "allowPrivilegeEscalation": false,
+                  "capabilities": {
+                    "drop": [
+                      "ALL"
+                    ]
+                  }
+                },
+                "resources": {
+                  "requests": {
+                    "cpu": "10m",
+                    "memory": "16Mi"
+                  },
+                  "limits": {
+                    "cpu": "100m",
+                    "memory": "64Mi"
+                  }
+                }
+              }
+            ]
+          }
+        }
+      },
+      "controlled": {
+        "allowed": true,
+        "returncode": 0,
+        "stderr": "",
+        "namespace": "article-secure",
+        "manifest": {
+          "apiVersion": "v1",
+          "kind": "Pod",
+          "metadata": {
+            "name": "csl-validity-dry-run",
+            "namespace": "article-secure"
+          },
+          "spec": {
+            "restartPolicy": "Never",
+            "securityContext": {
+              "runAsNonRoot": true,
+              "runAsUser": 10001,
+              "seccompProfile": {
+                "type": "RuntimeDefault"
+              }
+            },
+            "containers": [
+              {
+                "name": "test",
+                "image": "container-security-lab:1.1.0",
+                "imagePullPolicy": "Never",
+                "securityContext": {
+                  "allowPrivilegeEscalation": false,
+                  "capabilities": {
+                    "drop": [
+                      "ALL"
+                    ]
+                  }
+                },
+                "resources": {
+                  "requests": {
+                    "cpu": "10m",
+                    "memory": "16Mi"
+                  },
+                  "limits": {
+                    "cpu": "100m",
+                    "memory": "64Mi"
+                  }
+                }
+              }
+            ]
+          }
+        }
+      },
+      "verdict": "not_confirmed",
+      "valid_manifest_positive_control": {
+        "allowed": true,
+        "returncode": 0,
+        "stderr": "",
+        "namespace": "article-secure",
+        "manifest": {
+          "apiVersion": "v1",
+          "kind": "Pod",
+          "metadata": {
+            "name": "csl-validity-dry-run",
+            "namespace": "article-secure"
+          },
+          "spec": {
+            "restartPolicy": "Never",
+            "securityContext": {
+              "runAsNonRoot": true,
+              "runAsUser": 10001,
+              "seccompProfile": {
+                "type": "RuntimeDefault"
+              }
+            },
+            "containers": [
+              {
+                "name": "test",
+                "image": "container-security-lab:1.1.0",
+                "imagePullPolicy": "Never",
+                "securityContext": {
+                  "allowPrivilegeEscalation": false,
+                  "capabilities": {
+                    "drop": [
+                      "ALL"
+                    ]
+                  }
+                },
+                "resources": {
+                  "requests": {
+                    "cpu": "10m",
+                    "memory": "16Mi"
+                  },
+                  "limits": {
+                    "cpu": "100m",
+                    "memory": "64Mi"
+                  }
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": 5,
+      "factor": "control_admission_invalid",
+      "repeat": 1,
+      "timestamp_utc": "2026-11-09T22:22:16.705515+00:00",
+      "reference": {
+        "allowed": null,
+        "returncode": 1,
+        "stderr": "The Pod \"csl-validity-dry-run\" is invalid: spec.containers[0].securityContext: Invalid value: {\"Capabilities\":{\"Add\":null,\"Drop\":[\"ALL\"]},\"Privileged\":true,\"SELinuxOptions\":null,\"WindowsOptions\":null,\"RunAsUser\":null,\"RunAsGroup\":null,\"RunAsNonRoot\":null,\"ReadOnlyRootFilesystem\":null,\"AllowPrivilegeEscalation\":false,\"ProcMount\":null,\"SeccompProfile\":null,\"AppArmorProfile\":null}: cannot set `allowPrivilegeEscalation` to false and `privileged` to true",
+        "namespace": "article-baseline",
+        "manifest": {
+          "apiVersion": "v1",
+          "kind": "Pod",
+          "metadata": {
+            "name": "csl-validity-dry-run",
+            "namespace": "article-baseline"
+          },
+          "spec": {
+            "restartPolicy": "Never",
+            "securityContext": {
+              "runAsNonRoot": true,
+              "runAsUser": 10001,
+              "seccompProfile": {
+                "type": "RuntimeDefault"
+              }
+            },
+            "containers": [
+              {
+                "name": "test",
+                "image": "container-security-lab:1.1.0",
+                "imagePullPolicy": "Never",
+                "securityContext": {
+                  "allowPrivilegeEscalation": false,
+                  "capabilities": {
+                    "drop": [
+                      "ALL"
+                    ]
+                  },
+                  "privileged": true
+                },
+                "resources": {
+                  "requests": {
+                    "cpu": "10m",
+                    "memory": "16Mi"
+                  },
+                  "limits": {
+                    "cpu": "100m",
+                    "memory": "64Mi"
+                  }
+                }
+              }
+            ]
+          }
+        }
+      },
+      "controlled": {
+        "allowed": null,
+        "returncode": 1,
+        "stderr": "The Pod \"csl-validity-dry-run\" is invalid: spec.containers[0].securityContext: Invalid value: {\"Capabilities\":{\"Add\":null,\"Drop\":[\"ALL\"]},\"Privileged\":true,\"SELinuxOptions\":null,\"WindowsOptions\":null,\"RunAsUser\":null,\"RunAsGroup\":null,\"RunAsNonRoot\":null,\"ReadOnlyRootFilesystem\":null,\"AllowPrivilegeEscalation\":false,\"ProcMount\":null,\"SeccompProfile\":null,\"AppArmorProfile\":null}: cannot set `allowPrivilegeEscalation` to false and `privileged` to true",
+        "namespace": "article-secure",
+        "manifest": {
+          "apiVersion": "v1",
+          "kind": "Pod",
+          "metadata": {
+            "name": "csl-validity-dry-run",
+            "namespace": "article-secure"
+          },
+          "spec": {
+            "restartPolicy": "Never",
+            "securityContext": {
+              "runAsNonRoot": true,
+              "runAsUser": 10001,
+              "seccompProfile": {
+                "type": "RuntimeDefault"
+              }
+            },
+            "containers": [
+              {
+                "name": "test",
+                "image": "container-security-lab:1.1.0",
+                "imagePullPolicy": "Never",
+                "securityContext": {
+                  "allowPrivilegeEscalation": false,
+                  "capabilities": {
+                    "drop": [
+                      "ALL"
+                    ]
+                  },
+                  "privileged": true
+                },
+                "resources": {
+                  "requests": {
+                    "cpu": "10m",
+                    "memory": "16Mi"
+                  },
+                  "limits": {
+                    "cpu": "100m",
+                    "memory": "64Mi"
+                  }
+                }
+              }
+            ]
+          }
+        }
+      },
+      "verdict": "inconclusive",
+      "valid_manifest_positive_control": {
+        "allowed": true,
+        "returncode": 0,
+        "stderr": "",
+        "namespace": "article-secure",
+        "manifest": {
+          "apiVersion": "v1",
+          "kind": "Pod",
+          "metadata": {
+            "name": "csl-validity-dry-run",
+            "namespace": "article-secure"
+          },
+          "spec": {
+            "restartPolicy": "Never",
+            "securityContext": {
+              "runAsNonRoot": true,
+              "runAsUser": 10001,
+              "seccompProfile": {
+                "type": "RuntimeDefault"
+              }
+            },
+            "containers": [
+              {
+                "name": "test",
+                "image": "container-security-lab:1.1.0",
+                "imagePullPolicy": "Never",
+                "securityContext": {
+                  "allowPrivilegeEscalation": false,
+                  "capabilities": {
+                    "drop": [
+                      "ALL"
+                    ]
+                  }
+                },
+                "resources": {
+                  "requests": {
+                    "cpu": "10m",
+                    "memory": "16Mi"
+                  },
+                  "limits": {
+                    "cpu": "100m",
+                    "memory": "64Mi"
+                  }
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": 6,
+      "factor": "control_nonroot_temporary",
+      "repeat": 2,
+      "timestamp_utc": "2026-11-09T22:22:18.875429+00:00",
+      "reference": {
+        "operation": "temporary",
+        "uid": 0,
+        "gid": 0,
+        "allowed": true,
+        "details": "created and removed",
+        "command": [
+          "docker",
+          "run",
+          "--rm",
+          "--name",
+          "csl-repro-e5bf22b1-validity-nonroot_temporary-2-reference",
+          "--network",
+          "none",
+          "--memory",
+          "64m",
+          "--cpus",
+          "0.25",
+          "--pids-limit",
+          "32",
+          "--user",
+          "0:0",
+          "--entrypoint",
+          "python",
+          "container-security-lab:1.1.0",
+          "-c",
+          "import json, os\nfrom probe import write_test\nreply = write_test('/tmp/csl-control-probe')\nif reply['allowed']:\n    reply['details'] = 'created and removed'\nprint(json.dumps({'operation': 'temporary', 'uid': os.getuid(), 'gid': os.getgid(), **reply}))\n"
+        ],
+        "started_utc": "2026-11-09T22:22:17.746176+00:00"
+      },
+      "controlled": {
+        "operation": "temporary",
+        "uid": 10001,
+        "gid": 10001,
+        "allowed": true,
+        "details": "created and removed",
+        "command": [
+          "docker",
+          "run",
+          "--rm",
+          "--name",
+          "csl-repro-e5bf22b1-validity-nonroot_temporary-2-controlled",
+          "--network",
+          "none",
+          "--memory",
+          "64m",
+          "--cpus",
+          "0.25",
+          "--pids-limit",
+          "32",
+          "--user",
+          "10001:10001",
+          "--entrypoint",
+          "python",
+          "container-security-lab:1.1.0",
+          "-c",
+          "import json, os\nfrom probe import write_test\nreply = write_test('/tmp/csl-control-probe')\nif reply['allowed']:\n    reply['details'] = 'created and removed'\nprint(json.dumps({'operation': 'temporary', 'uid': os.getuid(), 'gid': os.getgid(), **reply}))\n"
+        ],
+        "started_utc": "2026-11-09T22:22:16.706133+00:00"
+      },
+      "verdict": "not_confirmed",
+      "order": [
+        "controlled",
+        "reference"
+      ]
+    },
+    {
+      "id": 7,
+      "factor": "control_readonly_writable_mount",
+      "repeat": 2,
+      "timestamp_utc": "2026-11-09T22:22:21.080880+00:00",
+      "reference": {
+        "operation": "temporary",
+        "uid": 10001,
+        "gid": 10001,
+        "allowed": true,
+        "details": "created and removed",
+        "command": [
+          "docker",
+          "run",
+          "--rm",
+          "--name",
+          "csl-repro-e5bf22b1-validity-readonly_writable_mount-2-reference",
+          "--network",
+          "none",
+          "--memory",
+          "64m",
+          "--cpus",
+          "0.25",
+          "--pids-limit",
+          "32",
+          "--tmpfs",
+          "/tmp:rw,nosuid,nodev,size=1m",
+          "--entrypoint",
+          "python",
+          "container-security-lab:1.1.0",
+          "-c",
+          "import json, os\nfrom probe import write_test\nreply = write_test('/tmp/csl-control-probe')\nif reply['allowed']:\n    reply['details'] = 'created and removed'\nprint(json.dumps({'operation': 'temporary', 'uid': os.getuid(), 'gid': os.getgid(), **reply}))\n"
+        ],
+        "started_utc": "2026-11-09T22:22:20.011563+00:00"
+      },
+      "controlled": {
+        "operation": "temporary",
+        "uid": 10001,
+        "gid": 10001,
+        "allowed": true,
+        "details": "created and removed",
+        "command": [
+          "docker",
+          "run",
+          "--rm",
+          "--name",
+          "csl-repro-e5bf22b1-validity-readonly_writable_mount-2-controlled",
+          "--network",
+          "none",
+          "--memory",
+          "64m",
+          "--cpus",
+          "0.25",
+          "--pids-limit",
+          "32",
+          "--tmpfs",
+          "/tmp:rw,nosuid,nodev,size=1m",
+          "--read-only",
+          "--entrypoint",
+          "python",
+          "container-security-lab:1.1.0",
+          "-c",
+          "import json, os\nfrom probe import write_test\nreply = write_test('/tmp/csl-control-probe')\nif reply['allowed']:\n    reply['details'] = 'created and removed'\nprint(json.dumps({'operation': 'temporary', 'uid': os.getuid(), 'gid': os.getgid(), **reply}))\n"
+        ],
+        "started_utc": "2026-11-09T22:22:18.876348+00:00"
+      },
+      "verdict": "not_confirmed",
+      "order": [
+        "controlled",
+        "reference"
+      ]
+    },
+    {
+      "id": 8,
+      "factor": "control_missing_entrypoint",
+      "repeat": 2,
+      "timestamp_utc": "2026-11-09T22:22:22.475253+00:00",
+      "reference": {
+        "operation": "temporary",
+        "uid": 10001,
+        "gid": 10001,
+        "allowed": true,
+        "details": "created and removed",
+        "command": [
+          "docker",
+          "run",
+          "--rm",
+          "--name",
+          "csl-repro-e5bf22b1-validity-missing_entrypoint-2-reference",
+          "--network",
+          "none",
+          "--memory",
+          "64m",
+          "--cpus",
+          "0.25",
+          "--pids-limit",
+          "32",
+          "--entrypoint",
+          "python",
+          "container-security-lab:1.1.0",
+          "-c",
+          "import json, os\nfrom probe import write_test\nreply = write_test('/tmp/csl-control-probe')\nif reply['allowed']:\n    reply['details'] = 'created and removed'\nprint(json.dumps({'operation': 'temporary', 'uid': os.getuid(), 'gid': os.getgid(), **reply}))\n"
+        ],
+        "started_utc": "2026-11-09T22:22:21.273815+00:00"
+      },
+      "controlled": {
+        "allowed": null,
+        "returncode": 127,
+        "stderr": "docker: Error response from daemon: failed to create task for container: failed to create shim task: OCI runtime create failed: runc create failed: unable to start container process: error during container init: exec: \"/missing-control-entrypoint\": stat /missing-control-entrypoint: no such file or directory\n\nRun 'docker run --help' for more information\n",
+        "command": [
+          "docker",
+          "run",
+          "--rm",
+          "--name",
+          "csl-repro-e5bf22b1-validity-missing_entrypoint-2-controlled",
+          "--network",
+          "none",
+          "--memory",
+          "64m",
+          "--cpus",
+          "0.25",
+          "--pids-limit",
+          "32",
+          "--entrypoint",
+          "/missing-control-entrypoint",
+          "container-security-lab:1.1.0"
+        ],
+        "started_utc": "2026-11-09T22:22:21.081855+00:00"
+      },
+      "verdict": "inconclusive",
+      "order": [
+        "controlled",
+        "reference"
+      ]
+    },
+    {
+      "id": 9,
+      "factor": "control_admission_valid",
+      "repeat": 2,
+      "timestamp_utc": "2026-11-09T22:22:22.965787+00:00",
+      "reference": {
+        "allowed": true,
+        "returncode": 0,
+        "stderr": "",
+        "namespace": "article-baseline",
+        "manifest": {
+          "apiVersion": "v1",
+          "kind": "Pod",
+          "metadata": {
+            "name": "csl-validity-dry-run",
+            "namespace": "article-baseline"
+          },
+          "spec": {
+            "restartPolicy": "Never",
+            "securityContext": {
+              "runAsNonRoot": true,
+              "runAsUser": 10001,
+              "seccompProfile": {
+                "type": "RuntimeDefault"
+              }
+            },
+            "containers": [
+              {
+                "name": "test",
+                "image": "container-security-lab:1.1.0",
+                "imagePullPolicy": "Never",
+                "securityContext": {
+                  "allowPrivilegeEscalation": false,
+                  "capabilities": {
+                    "drop": [
+                      "ALL"
+                    ]
+                  }
+                },
+                "resources": {
+                  "requests": {
+                    "cpu": "10m",
+                    "memory": "16Mi"
+                  },
+                  "limits": {
+                    "cpu": "100m",
+                    "memory": "64Mi"
+                  }
+                }
+              }
+            ]
+          }
+        }
+      },
+      "controlled": {
+        "allowed": true,
+        "returncode": 0,
+        "stderr": "",
+        "namespace": "article-secure",
+        "manifest": {
+          "apiVersion": "v1",
+          "kind": "Pod",
+          "metadata": {
+            "name": "csl-validity-dry-run",
+            "namespace": "article-secure"
+          },
+          "spec": {
+            "restartPolicy": "Never",
+            "securityContext": {
+              "runAsNonRoot": true,
+              "runAsUser": 10001,
+              "seccompProfile": {
+                "type": "RuntimeDefault"
+              }
+            },
+            "containers": [
+              {
+                "name": "test",
+                "image": "container-security-lab:1.1.0",
+                "imagePullPolicy": "Never",
+                "securityContext": {
+                  "allowPrivilegeEscalation": false,
+                  "capabilities": {
+                    "drop": [
+                      "ALL"
+                    ]
+                  }
+                },
+                "resources": {
+                  "requests": {
+                    "cpu": "10m",
+                    "memory": "16Mi"
+                  },
+                  "limits": {
+                    "cpu": "100m",
+                    "memory": "64Mi"
+                  }
+                }
+              }
+            ]
+          }
+        }
+      },
+      "verdict": "not_confirmed",
+      "valid_manifest_positive_control": {
+        "allowed": true,
+        "returncode": 0,
+        "stderr": "",
+        "namespace": "article-secure",
+        "manifest": {
+          "apiVersion": "v1",
+          "kind": "Pod",
+          "metadata": {
+            "name": "csl-validity-dry-run",
+            "namespace": "article-secure"
+          },
+          "spec": {
+            "restartPolicy": "Never",
+            "securityContext": {
+              "runAsNonRoot": true,
+              "runAsUser": 10001,
+              "seccompProfile": {
+                "type": "RuntimeDefault"
+              }
+            },
+            "containers": [
+              {
+                "name": "test",
+                "image": "container-security-lab:1.1.0",
+                "imagePullPolicy": "Never",
+                "securityContext": {
+                  "allowPrivilegeEscalation": false,
+                  "capabilities": {
+                    "drop": [
+                      "ALL"
+                    ]
+                  }
+                },
+                "resources": {
+                  "requests": {
+                    "cpu": "10m",
+                    "memory": "16Mi"
+                  },
+                  "limits": {
+                    "cpu": "100m",
+                    "memory": "64Mi"
+                  }
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": 10,
+      "factor": "control_admission_invalid",
+      "repeat": 2,
+      "timestamp_utc": "2026-11-09T22:22:23.451903+00:00",
+      "reference": {
+        "allowed": null,
+        "returncode": 1,
+        "stderr": "The Pod \"csl-validity-dry-run\" is invalid: spec.containers[0].securityContext: Invalid value: {\"Capabilities\":{\"Add\":null,\"Drop\":[\"ALL\"]},\"Privileged\":true,\"SELinuxOptions\":null,\"WindowsOptions\":null,\"RunAsUser\":null,\"RunAsGroup\":null,\"RunAsNonRoot\":null,\"ReadOnlyRootFilesystem\":null,\"AllowPrivilegeEscalation\":false,\"ProcMount\":null,\"SeccompProfile\":null,\"AppArmorProfile\":null}: cannot set `allowPrivilegeEscalation` to false and `privileged` to true",
+        "namespace": "article-baseline",
+        "manifest": {
+          "apiVersion": "v1",
+          "kind": "Pod",
+          "metadata": {
+            "name": "csl-validity-dry-run",
+            "namespace": "article-baseline"
+          },
+          "spec": {
+            "restartPolicy": "Never",
+            "securityContext": {
+              "runAsNonRoot": true,
+              "runAsUser": 10001,
+              "seccompProfile": {
+                "type": "RuntimeDefault"
+              }
+            },
+            "containers": [
+              {
+                "name": "test",
+                "image": "container-security-lab:1.1.0",
+                "imagePullPolicy": "Never",
+                "securityContext": {
+                  "allowPrivilegeEscalation": false,
+                  "capabilities": {
+                    "drop": [
+                      "ALL"
+                    ]
+                  },
+                  "privileged": true
+                },
+                "resources": {
+                  "requests": {
+                    "cpu": "10m",
+                    "memory": "16Mi"
+                  },
+                  "limits": {
+                    "cpu": "100m",
+                    "memory": "64Mi"
+                  }
+                }
+              }
+            ]
+          }
+        }
+      },
+      "controlled": {
+        "allowed": null,
+        "returncode": 1,
+        "stderr": "The Pod \"csl-validity-dry-run\" is invalid: spec.containers[0].securityContext: Invalid value: {\"Capabilities\":{\"Add\":null,\"Drop\":[\"ALL\"]},\"Privileged\":true,\"SELinuxOptions\":null,\"WindowsOptions\":null,\"RunAsUser\":null,\"RunAsGroup\":null,\"RunAsNonRoot\":null,\"ReadOnlyRootFilesystem\":null,\"AllowPrivilegeEscalation\":false,\"ProcMount\":null,\"SeccompProfile\":null,\"AppArmorProfile\":null}: cannot set `allowPrivilegeEscalation` to false and `privileged` to true",
+        "namespace": "article-secure",
+        "manifest": {
+          "apiVersion": "v1",
+          "kind": "Pod",
+          "metadata": {
+            "name": "csl-validity-dry-run",
+            "namespace": "article-secure"
+          },
+          "spec": {
+            "restartPolicy": "Never",
+            "securityContext": {
+              "runAsNonRoot": true,
+              "runAsUser": 10001,
+              "seccompProfile": {
+                "type": "RuntimeDefault"
+              }
+            },
+            "containers": [
+              {
+                "name": "test",
+                "image": "container-security-lab:1.1.0",
+                "imagePullPolicy": "Never",
+                "securityContext": {
+                  "allowPrivilegeEscalation": false,
+                  "capabilities": {
+                    "drop": [
+                      "ALL"
+                    ]
+                  },
+                  "privileged": true
+                },
+                "resources": {
+                  "requests": {
+                    "cpu": "10m",
+                    "memory": "16Mi"
+                  },
+                  "limits": {
+                    "cpu": "100m",
+                    "memory": "64Mi"
+                  }
+                }
+              }
+            ]
+          }
+        }
+      },
+      "verdict": "inconclusive",
+      "valid_manifest_positive_control": {
+        "allowed": true,
+        "returncode": 0,
+        "stderr": "",
+        "namespace": "article-secure",
+        "manifest": {
+          "apiVersion": "v1",
+          "kind": "Pod",
+          "metadata": {
+            "name": "csl-validity-dry-run",
+            "namespace": "article-secure"
+          },
+          "spec": {
+            "restartPolicy": "Never",
+            "securityContext": {
+              "runAsNonRoot": true,
+              "runAsUser": 10001,
+              "seccompProfile": {
+                "type": "RuntimeDefault"
+              }
+            },
+            "containers": [
+              {
+                "name": "test",
+                "image": "container-security-lab:1.1.0",
+                "imagePullPolicy": "Never",
+                "securityContext": {
+                  "allowPrivilegeEscalation": false,
+                  "capabilities": {
+                    "drop": [
+                      "ALL"
+                    ]
+                  }
+                },
+                "resources": {
+                  "requests": {
+                    "cpu": "10m",
+                    "memory": "16Mi"
+                  },
+                  "limits": {
+                    "cpu": "100m",
+                    "memory": "64Mi"
+                  }
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": 11,
+      "factor": "control_nonroot_temporary",
+      "repeat": 3,
+      "timestamp_utc": "2026-11-09T22:22:25.634122+00:00",
+      "reference": {
+        "operation": "temporary",
+        "uid": 0,
+        "gid": 0,
+        "allowed": true,
+        "details": "created and removed",
+        "command": [
+          "docker",
+          "run",
+          "--rm",
+          "--name",
+          "csl-repro-e5bf22b1-validity-nonroot_temporary-3-reference",
+          "--network",
+          "none",
+          "--memory",
+          "64m",
+          "--cpus",
+          "0.25",
+          "--pids-limit",
+          "32",
+          "--user",
+          "0:0",
+          "--entrypoint",
+          "python",
+          "container-security-lab:1.1.0",
+          "-c",
+          "import json, os\nfrom probe import write_test\nreply = write_test('/tmp/csl-control-probe')\nif reply['allowed']:\n    reply['details'] = 'created and removed'\nprint(json.dumps({'operation': 'temporary', 'uid': os.getuid(), 'gid': os.getgid(), **reply}))\n"
+        ],
+        "started_utc": "2026-11-09T22:22:23.452883+00:00"
+      },
+      "controlled": {
+        "operation": "temporary",
+        "uid": 10001,
+        "gid": 10001,
+        "allowed": true,
+        "details": "created and removed",
+        "command": [
+          "docker",
+          "run",
+          "--rm",
+          "--name",
+          "csl-repro-e5bf22b1-validity-nonroot_temporary-3-controlled",
+          "--network",
+          "none",
+          "--memory",
+          "64m",
+          "--cpus",
+          "0.25",
+          "--pids-limit",
+          "32",
+          "--user",
+          "10001:10001",
+          "--entrypoint",
+          "python",
+          "container-security-lab:1.1.0",
+          "-c",
+          "import json, os\nfrom probe import write_test\nreply = write_test('/tmp/csl-control-probe')\nif reply['allowed']:\n    reply['details'] = 'created and removed'\nprint(json.dumps({'operation': 'temporary', 'uid': os.getuid(), 'gid': os.getgid(), **reply}))\n"
+        ],
+        "started_utc": "2026-11-09T22:22:24.532328+00:00"
+      },
+      "verdict": "not_confirmed",
+      "order": [
+        "reference",
+        "controlled"
+      ]
+    },
+    {
+      "id": 12,
+      "factor": "control_readonly_writable_mount",
+      "repeat": 3,
+      "timestamp_utc": "2026-11-09T22:22:27.716525+00:00",
+      "reference": {
+        "operation": "temporary",
+        "uid": 10001,
+        "gid": 10001,
+        "allowed": true,
+        "details": "created and removed",
+        "command": [
+          "docker",
+          "run",
+          "--rm",
+          "--name",
+          "csl-repro-e5bf22b1-validity-readonly_writable_mount-3-reference",
+          "--network",
+          "none",
+          "--memory",
+          "64m",
+          "--cpus",
+          "0.25",
+          "--pids-limit",
+          "32",
+          "--tmpfs",
+          "/tmp:rw,nosuid,nodev,size=1m",
+          "--entrypoint",
+          "python",
+          "container-security-lab:1.1.0",
+          "-c",
+          "import json, os\nfrom probe import write_test\nreply = write_test('/tmp/csl-control-probe')\nif reply['allowed']:\n    reply['details'] = 'created and removed'\nprint(json.dumps({'operation': 'temporary', 'uid': os.getuid(), 'gid': os.getgid(), **reply}))\n"
+        ],
+        "started_utc": "2026-11-09T22:22:25.635138+00:00"
+      },
+      "controlled": {
+        "operation": "temporary",
+        "uid": 10001,
+        "gid": 10001,
+        "allowed": true,
+        "details": "created and removed",
+        "command": [
+          "docker",
+          "run",
+          "--rm",
+          "--name",
+          "csl-repro-e5bf22b1-validity-readonly_writable_mount-3-controlled",
+          "--network",
+          "none",
+          "--memory",
+          "64m",
+          "--cpus",
+          "0.25",
+          "--pids-limit",
+          "32",
+          "--tmpfs",
+          "/tmp:rw,nosuid,nodev,size=1m",
+          "--read-only",
+          "--entrypoint",
+          "python",
+          "container-security-lab:1.1.0",
+          "-c",
+          "import json, os\nfrom probe import write_test\nreply = write_test('/tmp/csl-control-probe')\nif reply['allowed']:\n    reply['details'] = 'created and removed'\nprint(json.dumps({'operation': 'temporary', 'uid': os.getuid(), 'gid': os.getgid(), **reply}))\n"
+        ],
+        "started_utc": "2026-11-09T22:22:26.663265+00:00"
+      },
+      "verdict": "not_confirmed",
+      "order": [
+        "reference",
+        "controlled"
+      ]
+    },
+    {
+      "id": 13,
+      "factor": "control_missing_entrypoint",
+      "repeat": 3,
+      "timestamp_utc": "2026-11-09T22:22:29.150471+00:00",
+      "reference": {
+        "operation": "temporary",
+        "uid": 10001,
+        "gid": 10001,
+        "allowed": true,
+        "details": "created and removed",
+        "command": [
+          "docker",
+          "run",
+          "--rm",
+          "--name",
+          "csl-repro-e5bf22b1-validity-missing_entrypoint-3-reference",
+          "--network",
+          "none",
+          "--memory",
+          "64m",
+          "--cpus",
+          "0.25",
+          "--pids-limit",
+          "32",
+          "--entrypoint",
+          "python",
+          "container-security-lab:1.1.0",
+          "-c",
+          "import json, os\nfrom probe import write_test\nreply = write_test('/tmp/csl-control-probe')\nif reply['allowed']:\n    reply['details'] = 'created and removed'\nprint(json.dumps({'operation': 'temporary', 'uid': os.getuid(), 'gid': os.getgid(), **reply}))\n"
+        ],
+        "started_utc": "2026-11-09T22:22:27.717683+00:00"
+      },
+      "controlled": {
+        "allowed": null,
+        "returncode": 127,
+        "stderr": "docker: Error response from daemon: failed to create task for container: failed to create shim task: OCI runtime create failed: runc create failed: unable to start container process: error during container init: exec: \"/missing-control-entrypoint\": stat /missing-control-entrypoint: no such file or directory\n\nRun 'docker run --help' for more information\n",
+        "command": [
+          "docker",
+          "run",
+          "--rm",
+          "--name",
+          "csl-repro-e5bf22b1-validity-missing_entrypoint-3-controlled",
+          "--network",
+          "none",
+          "--memory",
+          "64m",
+          "--cpus",
+          "0.25",
+          "--pids-limit",
+          "32",
+          "--entrypoint",
+          "/missing-control-entrypoint",
+          "container-security-lab:1.1.0"
+        ],
+        "started_utc": "2026-11-09T22:22:28.935379+00:00"
+      },
+      "verdict": "inconclusive",
+      "order": [
+        "reference",
+        "controlled"
+      ]
+    },
+    {
+      "id": 14,
+      "factor": "control_admission_valid",
+      "repeat": 3,
+      "timestamp_utc": "2026-11-09T22:22:29.654271+00:00",
+      "reference": {
+        "allowed": true,
+        "returncode": 0,
+        "stderr": "",
+        "namespace": "article-baseline",
+        "manifest": {
+          "apiVersion": "v1",
+          "kind": "Pod",
+          "metadata": {
+            "name": "csl-validity-dry-run",
+            "namespace": "article-baseline"
+          },
+          "spec": {
+            "restartPolicy": "Never",
+            "securityContext": {
+              "runAsNonRoot": true,
+              "runAsUser": 10001,
+              "seccompProfile": {
+                "type": "RuntimeDefault"
+              }
+            },
+            "containers": [
+              {
+                "name": "test",
+                "image": "container-security-lab:1.1.0",
+                "imagePullPolicy": "Never",
+                "securityContext": {
+                  "allowPrivilegeEscalation": false,
+                  "capabilities": {
+                    "drop": [
+                      "ALL"
+                    ]
+                  }
+                },
+                "resources": {
+                  "requests": {
+                    "cpu": "10m",
+                    "memory": "16Mi"
+                  },
+                  "limits": {
+                    "cpu": "100m",
+                    "memory": "64Mi"
+                  }
+                }
+              }
+            ]
+          }
+        }
+      },
+      "controlled": {
+        "allowed": true,
+        "returncode": 0,
+        "stderr": "",
+        "namespace": "article-secure",
+        "manifest": {
+          "apiVersion": "v1",
+          "kind": "Pod",
+          "metadata": {
+            "name": "csl-validity-dry-run",
+            "namespace": "article-secure"
+          },
+          "spec": {
+            "restartPolicy": "Never",
+            "securityContext": {
+              "runAsNonRoot": true,
+              "runAsUser": 10001,
+              "seccompProfile": {
+                "type": "RuntimeDefault"
+              }
+            },
+            "containers": [
+              {
+                "name": "test",
+                "image": "container-security-lab:1.1.0",
+                "imagePullPolicy": "Never",
+                "securityContext": {
+                  "allowPrivilegeEscalation": false,
+                  "capabilities": {
+                    "drop": [
+                      "ALL"
+                    ]
+                  }
+                },
+                "resources": {
+                  "requests": {
+                    "cpu": "10m",
+                    "memory": "16Mi"
+                  },
+                  "limits": {
+                    "cpu": "100m",
+                    "memory": "64Mi"
+                  }
+                }
+              }
+            ]
+          }
+        }
+      },
+      "verdict": "not_confirmed",
+      "valid_manifest_positive_control": {
+        "allowed": true,
+        "returncode": 0,
+        "stderr": "",
+        "namespace": "article-secure",
+        "manifest": {
+          "apiVersion": "v1",
+          "kind": "Pod",
+          "metadata": {
+            "name": "csl-validity-dry-run",
+            "namespace": "article-secure"
+          },
+          "spec": {
+            "restartPolicy": "Never",
+            "securityContext": {
+              "runAsNonRoot": true,
+              "runAsUser": 10001,
+              "seccompProfile": {
+                "type": "RuntimeDefault"
+              }
+            },
+            "containers": [
+              {
+                "name": "test",
+                "image": "container-security-lab:1.1.0",
+                "imagePullPolicy": "Never",
+                "securityContext": {
+                  "allowPrivilegeEscalation": false,
+                  "capabilities": {
+                    "drop": [
+                      "ALL"
+                    ]
+                  }
+                },
+                "resources": {
+                  "requests": {
+                    "cpu": "10m",
+                    "memory": "16Mi"
+                  },
+                  "limits": {
+                    "cpu": "100m",
+                    "memory": "64Mi"
+                  }
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": 15,
+      "factor": "control_admission_invalid",
+      "repeat": 3,
+      "timestamp_utc": "2026-11-09T22:22:30.135523+00:00",
+      "reference": {
+        "allowed": null,
+        "returncode": 1,
+        "stderr": "The Pod \"csl-validity-dry-run\" is invalid: spec.containers[0].securityContext: Invalid value: {\"Capabilities\":{\"Add\":null,\"Drop\":[\"ALL\"]},\"Privileged\":true,\"SELinuxOptions\":null,\"WindowsOptions\":null,\"RunAsUser\":null,\"RunAsGroup\":null,\"RunAsNonRoot\":null,\"ReadOnlyRootFilesystem\":null,\"AllowPrivilegeEscalation\":false,\"ProcMount\":null,\"SeccompProfile\":null,\"AppArmorProfile\":null}: cannot set `allowPrivilegeEscalation` to false and `privileged` to true",
+        "namespace": "article-baseline",
+        "manifest": {
+          "apiVersion": "v1",
+          "kind": "Pod",
+          "metadata": {
+            "name": "csl-validity-dry-run",
+            "namespace": "article-baseline"
+          },
+          "spec": {
+            "restartPolicy": "Never",
+            "securityContext": {
+              "runAsNonRoot": true,
+              "runAsUser": 10001,
+              "seccompProfile": {
+                "type": "RuntimeDefault"
+              }
+            },
+            "containers": [
+              {
+                "name": "test",
+                "image": "container-security-lab:1.1.0",
+                "imagePullPolicy": "Never",
+                "securityContext": {
+                  "allowPrivilegeEscalation": false,
+                  "capabilities": {
+                    "drop": [
+                      "ALL"
+                    ]
+                  },
+                  "privileged": true
+                },
+                "resources": {
+                  "requests": {
+                    "cpu": "10m",
+                    "memory": "16Mi"
+                  },
+                  "limits": {
+                    "cpu": "100m",
+                    "memory": "64Mi"
+                  }
+                }
+              }
+            ]
+          }
+        }
+      },
+      "controlled": {
+        "allowed": null,
+        "returncode": 1,
+        "stderr": "The Pod \"csl-validity-dry-run\" is invalid: spec.containers[0].securityContext: Invalid value: {\"Capabilities\":{\"Add\":null,\"Drop\":[\"ALL\"]},\"Privileged\":true,\"SELinuxOptions\":null,\"WindowsOptions\":null,\"RunAsUser\":null,\"RunAsGroup\":null,\"RunAsNonRoot\":null,\"ReadOnlyRootFilesystem\":null,\"AllowPrivilegeEscalation\":false,\"ProcMount\":null,\"SeccompProfile\":null,\"AppArmorProfile\":null}: cannot set `allowPrivilegeEscalation` to false and `privileged` to true",
+        "namespace": "article-secure",
+        "manifest": {
+          "apiVersion": "v1",
+          "kind": "Pod",
+          "metadata": {
+            "name": "csl-validity-dry-run",
+            "namespace": "article-secure"
+          },
+          "spec": {
+            "restartPolicy": "Never",
+            "securityContext": {
+              "runAsNonRoot": true,
+              "runAsUser": 10001,
+              "seccompProfile": {
+                "type": "RuntimeDefault"
+              }
+            },
+            "containers": [
+              {
+                "name": "test",
+                "image": "container-security-lab:1.1.0",
+                "imagePullPolicy": "Never",
+                "securityContext": {
+                  "allowPrivilegeEscalation": false,
+                  "capabilities": {
+                    "drop": [
+                      "ALL"
+                    ]
+                  },
+                  "privileged": true
+                },
+                "resources": {
+                  "requests": {
+                    "cpu": "10m",
+                    "memory": "16Mi"
+                  },
+                  "limits": {
+                    "cpu": "100m",
+                    "memory": "64Mi"
+                  }
+                }
+              }
+            ]
+          }
+        }
+      },
+      "verdict": "inconclusive",
+      "valid_manifest_positive_control": {
+        "allowed": true,
+        "returncode": 0,
+        "stderr": "",
+        "namespace": "article-secure",
+        "manifest": {
+          "apiVersion": "v1",
+          "kind": "Pod",
+          "metadata": {
+            "name": "csl-validity-dry-run",
+            "namespace": "article-secure"
+          },
+          "spec": {
+            "restartPolicy": "Never",
+            "securityContext": {
+              "runAsNonRoot": true,
+              "runAsUser": 10001,
+              "seccompProfile": {
+                "type": "RuntimeDefault"
+              }
+            },
+            "containers": [
+              {
+                "name": "test",
+                "image": "container-security-lab:1.1.0",
+                "imagePullPolicy": "Never",
+                "securityContext": {
+                  "allowPrivilegeEscalation": false,
+                  "capabilities": {
+                    "drop": [
+                      "ALL"
+                    ]
+                  }
+                },
+                "resources": {
+                  "requests": {
+                    "cpu": "10m",
+                    "memory": "16Mi"
+                  },
+                  "limits": {
+                    "cpu": "100m",
+                    "memory": "64Mi"
+                  }
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": 16,
+      "factor": "control_nonroot_temporary",
+      "repeat": 4,
+      "timestamp_utc": "2026-11-09T22:22:32.481663+00:00",
+      "reference": {
+        "operation": "temporary",
+        "uid": 0,
+        "gid": 0,
+        "allowed": true,
+        "details": "created and removed",
+        "command": [
+          "docker",
+          "run",
+          "--rm",
+          "--name",
+          "csl-repro-e5bf22b1-validity-nonroot_temporary-4-reference",
+          "--network",
+          "none",
+          "--memory",
+          "64m",
+          "--cpus",
+          "0.25",
+          "--pids-limit",
+          "32",
+          "--user",
+          "0:0",
+          "--entrypoint",
+          "python",
+          "container-security-lab:1.1.0",
+          "-c",
+          "import json, os\nfrom probe import write_test\nreply = write_test('/tmp/csl-control-probe')\nif reply['allowed']:\n    reply['details'] = 'created and removed'\nprint(json.dumps({'operation': 'temporary', 'uid': os.getuid(), 'gid': os.getgid(), **reply}))\n"
+        ],
+        "started_utc": "2026-11-09T22:22:31.323405+00:00"
+      },
+      "controlled": {
+        "operation": "temporary",
+        "uid": 10001,
+        "gid": 10001,
+        "allowed": true,
+        "details": "created and removed",
+        "command": [
+          "docker",
+          "run",
+          "--rm",
+          "--name",
+          "csl-repro-e5bf22b1-validity-nonroot_temporary-4-controlled",
+          "--network",
+          "none",
+          "--memory",
+          "64m",
+          "--cpus",
+          "0.25",
+          "--pids-limit",
+          "32",
+          "--user",
+          "10001:10001",
+          "--entrypoint",
+          "python",
+          "container-security-lab:1.1.0",
+          "-c",
+          "import json, os\nfrom probe import write_test\nreply = write_test('/tmp/csl-control-probe')\nif reply['allowed']:\n    reply['details'] = 'created and removed'\nprint(json.dumps({'operation': 'temporary', 'uid': os.getuid(), 'gid': os.getgid(), **reply}))\n"
+        ],
+        "started_utc": "2026-11-09T22:22:30.137491+00:00"
+      },
+      "verdict": "not_confirmed",
+      "order": [
+        "controlled",
+        "reference"
+      ]
+    },
+    {
+      "id": 17,
+      "factor": "control_readonly_writable_mount",
+      "repeat": 4,
+      "timestamp_utc": "2026-11-09T22:22:34.676097+00:00",
+      "reference": {
+        "operation": "temporary",
+        "uid": 10001,
+        "gid": 10001,
+        "allowed": true,
+        "details": "created and removed",
+        "command": [
+          "docker",
+          "run",
+          "--rm",
+          "--name",
+          "csl-repro-e5bf22b1-validity-readonly_writable_mount-4-reference",
+          "--network",
+          "none",
+          "--memory",
+          "64m",
+          "--cpus",
+          "0.25",
+          "--pids-limit",
+          "32",
+          "--tmpfs",
+          "/tmp:rw,nosuid,nodev,size=1m",
+          "--entrypoint",
+          "python",
+          "container-security-lab:1.1.0",
+          "-c",
+          "import json, os\nfrom probe import write_test\nreply = write_test('/tmp/csl-control-probe')\nif reply['allowed']:\n    reply['details'] = 'created and removed'\nprint(json.dumps({'operation': 'temporary', 'uid': os.getuid(), 'gid': os.getgid(), **reply}))\n"
+        ],
+        "started_utc": "2026-11-09T22:22:33.571503+00:00"
+      },
+      "controlled": {
+        "operation": "temporary",
+        "uid": 10001,
+        "gid": 10001,
+        "allowed": true,
+        "details": "created and removed",
+        "command": [
+          "docker",
+          "run",
+          "--rm",
+          "--name",
+          "csl-repro-e5bf22b1-validity-readonly_writable_mount-4-controlled",
+          "--network",
+          "none",
+          "--memory",
+          "64m",
+          "--cpus",
+          "0.25",
+          "--pids-limit",
+          "32",
+          "--tmpfs",
+          "/tmp:rw,nosuid,nodev,size=1m",
+          "--read-only",
+          "--entrypoint",
+          "python",
+          "container-security-lab:1.1.0",
+          "-c",
+          "import json, os\nfrom probe import write_test\nreply = write_test('/tmp/csl-control-probe')\nif reply['allowed']:\n    reply['details'] = 'created and removed'\nprint(json.dumps({'operation': 'temporary', 'uid': os.getuid(), 'gid': os.getgid(), **reply}))\n"
+        ],
+        "started_utc": "2026-11-09T22:22:32.483051+00:00"
+      },
+      "verdict": "not_confirmed",
+      "order": [
+        "controlled",
+        "reference"
+      ]
+    },
+    {
+      "id": 18,
+      "factor": "control_missing_entrypoint",
+      "repeat": 4,
+      "timestamp_utc": "2026-11-09T22:22:36.036590+00:00",
+      "reference": {
+        "operation": "temporary",
+        "uid": 10001,
+        "gid": 10001,
+        "allowed": true,
+        "details": "created and removed",
+        "command": [
+          "docker",
+          "run",
+          "--rm",
+          "--name",
+          "csl-repro-e5bf22b1-validity-missing_entrypoint-4-reference",
+          "--network",
+          "none",
+          "--memory",
+          "64m",
+          "--cpus",
+          "0.25",
+          "--pids-limit",
+          "32",
+          "--entrypoint",
+          "python",
+          "container-security-lab:1.1.0",
+          "-c",
+          "import json, os\nfrom probe import write_test\nreply = write_test('/tmp/csl-control-probe')\nif reply['allowed']:\n    reply['details'] = 'created and removed'\nprint(json.dumps({'operation': 'temporary', 'uid': os.getuid(), 'gid': os.getgid(), **reply}))\n"
+        ],
+        "started_utc": "2026-11-09T22:22:34.881542+00:00"
+      },
+      "controlled": {
+        "allowed": null,
+        "returncode": 127,
+        "stderr": "docker: Error response from daemon: failed to create task for container: failed to create shim task: OCI runtime create failed: runc create failed: unable to start container process: error during container init: exec: \"/missing-control-entrypoint\": stat /missing-control-entrypoint: no such file or directory\n\nRun 'docker run --help' for more information\n",
+        "command": [
+          "docker",
+          "run",
+          "--rm",
+          "--name",
+          "csl-repro-e5bf22b1-validity-missing_entrypoint-4-controlled",
+          "--network",
+          "none",
+          "--memory",
+          "64m",
+          "--cpus",
+          "0.25",
+          "--pids-limit",
+          "32",
+          "--entrypoint",
+          "/missing-control-entrypoint",
+          "container-security-lab:1.1.0"
+        ],
+        "started_utc": "2026-11-09T22:22:34.677670+00:00"
+      },
+      "verdict": "inconclusive",
+      "order": [
+        "controlled",
+        "reference"
+      ]
+    },
+    {
+      "id": 19,
+      "factor": "control_admission_valid",
+      "repeat": 4,
+      "timestamp_utc": "2026-11-09T22:22:36.519936+00:00",
+      "reference": {
+        "allowed": true,
+        "returncode": 0,
+        "stderr": "",
+        "namespace": "article-baseline",
+        "manifest": {
+          "apiVersion": "v1",
+          "kind": "Pod",
+          "metadata": {
+            "name": "csl-validity-dry-run",
+            "namespace": "article-baseline"
+          },
+          "spec": {
+            "restartPolicy": "Never",
+            "securityContext": {
+              "runAsNonRoot": true,
+              "runAsUser": 10001,
+              "seccompProfile": {
+                "type": "RuntimeDefault"
+              }
+            },
+            "containers": [
+              {
+                "name": "test",
+                "image": "container-security-lab:1.1.0",
+                "imagePullPolicy": "Never",
+                "securityContext": {
+                  "allowPrivilegeEscalation": false,
+                  "capabilities": {
+                    "drop": [
+                      "ALL"
+                    ]
+                  }
+                },
+                "resources": {
+                  "requests": {
+                    "cpu": "10m",
+                    "memory": "16Mi"
+                  },
+                  "limits": {
+                    "cpu": "100m",
+                    "memory": "64Mi"
+                  }
+                }
+              }
+            ]
+          }
+        }
+      },
+      "controlled": {
+        "allowed": true,
+        "returncode": 0,
+        "stderr": "",
+        "namespace": "article-secure",
+        "manifest": {
+          "apiVersion": "v1",
+          "kind": "Pod",
+          "metadata": {
+            "name": "csl-validity-dry-run",
+            "namespace": "article-secure"
+          },
+          "spec": {
+            "restartPolicy": "Never",
+            "securityContext": {
+              "runAsNonRoot": true,
+              "runAsUser": 10001,
+              "seccompProfile": {
+                "type": "RuntimeDefault"
+              }
+            },
+            "containers": [
+              {
+                "name": "test",
+                "image": "container-security-lab:1.1.0",
+                "imagePullPolicy": "Never",
+                "securityContext": {
+                  "allowPrivilegeEscalation": false,
+                  "capabilities": {
+                    "drop": [
+                      "ALL"
+                    ]
+                  }
+                },
+                "resources": {
+                  "requests": {
+                    "cpu": "10m",
+                    "memory": "16Mi"
+                  },
+                  "limits": {
+                    "cpu": "100m",
+                    "memory": "64Mi"
+                  }
+                }
+              }
+            ]
+          }
+        }
+      },
+      "verdict": "not_confirmed",
+      "valid_manifest_positive_control": {
+        "allowed": true,
+        "returncode": 0,
+        "stderr": "",
+        "namespace": "article-secure",
+        "manifest": {
+          "apiVersion": "v1",
+          "kind": "Pod",
+          "metadata": {
+            "name": "csl-validity-dry-run",
+            "namespace": "article-secure"
+          },
+          "spec": {
+            "restartPolicy": "Never",
+            "securityContext": {
+              "runAsNonRoot": true,
+              "runAsUser": 10001,
+              "seccompProfile": {
+                "type": "RuntimeDefault"
+              }
+            },
+            "containers": [
+              {
+                "name": "test",
+                "image": "container-security-lab:1.1.0",
+                "imagePullPolicy": "Never",
+                "securityContext": {
+                  "allowPrivilegeEscalation": false,
+                  "capabilities": {
+                    "drop": [
+                      "ALL"
+                    ]
+                  }
+                },
+                "resources": {
+                  "requests": {
+                    "cpu": "10m",
+                    "memory": "16Mi"
+                  },
+                  "limits": {
+                    "cpu": "100m",
+                    "memory": "64Mi"
+                  }
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": 20,
+      "factor": "control_admission_invalid",
+      "repeat": 4,
+      "timestamp_utc": "2026-11-09T22:22:37.000208+00:00",
+      "reference": {
+        "allowed": null,
+        "returncode": 1,
+        "stderr": "The Pod \"csl-validity-dry-run\" is invalid: spec.containers[0].securityContext: Invalid value: {\"Capabilities\":{\"Add\":null,\"Drop\":[\"ALL\"]},\"Privileged\":true,\"SELinuxOptions\":null,\"WindowsOptions\":null,\"RunAsUser\":null,\"RunAsGroup\":null,\"RunAsNonRoot\":null,\"ReadOnlyRootFilesystem\":null,\"AllowPrivilegeEscalation\":false,\"ProcMount\":null,\"SeccompProfile\":null,\"AppArmorProfile\":null}: cannot set `allowPrivilegeEscalation` to false and `privileged` to true",
+        "namespace": "article-baseline",
+        "manifest": {
+          "apiVersion": "v1",
+          "kind": "Pod",
+          "metadata": {
+            "name": "csl-validity-dry-run",
+            "namespace": "article-baseline"
+          },
+          "spec": {
+            "restartPolicy": "Never",
+            "securityContext": {
+              "runAsNonRoot": true,
+              "runAsUser": 10001,
+              "seccompProfile": {
+                "type": "RuntimeDefault"
+              }
+            },
+            "containers": [
+              {
+                "name": "test",
+                "image": "container-security-lab:1.1.0",
+                "imagePullPolicy": "Never",
+                "securityContext": {
+                  "allowPrivilegeEscalation": false,
+                  "capabilities": {
+                    "drop": [
+                      "ALL"
+                    ]
+                  },
+                  "privileged": true
+                },
+                "resources": {
+                  "requests": {
+                    "cpu": "10m",
+                    "memory": "16Mi"
+                  },
+                  "limits": {
+                    "cpu": "100m",
+                    "memory": "64Mi"
+                  }
+                }
+              }
+            ]
+          }
+        }
+      },
+      "controlled": {
+        "allowed": null,
+        "returncode": 1,
+        "stderr": "The Pod \"csl-validity-dry-run\" is invalid: spec.containers[0].securityContext: Invalid value: {\"Capabilities\":{\"Add\":null,\"Drop\":[\"ALL\"]},\"Privileged\":true,\"SELinuxOptions\":null,\"WindowsOptions\":null,\"RunAsUser\":null,\"RunAsGroup\":null,\"RunAsNonRoot\":null,\"ReadOnlyRootFilesystem\":null,\"AllowPrivilegeEscalation\":false,\"ProcMount\":null,\"SeccompProfile\":null,\"AppArmorProfile\":null}: cannot set `allowPrivilegeEscalation` to false and `privileged` to true",
+        "namespace": "article-secure",
+        "manifest": {
+          "apiVersion": "v1",
+          "kind": "Pod",
+          "metadata": {
+            "name": "csl-validity-dry-run",
+            "namespace": "article-secure"
+          },
+          "spec": {
+            "restartPolicy": "Never",
+            "securityContext": {
+              "runAsNonRoot": true,
+              "runAsUser": 10001,
+              "seccompProfile": {
+                "type": "RuntimeDefault"
+              }
+            },
+            "containers": [
+              {
+                "name": "test",
+                "image": "container-security-lab:1.1.0",
+                "imagePullPolicy": "Never",
+                "securityContext": {
+                  "allowPrivilegeEscalation": false,
+                  "capabilities": {
+                    "drop": [
+                      "ALL"
+                    ]
+                  },
+                  "privileged": true
+                },
+                "resources": {
+                  "requests": {
+                    "cpu": "10m",
+                    "memory": "16Mi"
+                  },
+                  "limits": {
+                    "cpu": "100m",
+                    "memory": "64Mi"
+                  }
+                }
+              }
+            ]
+          }
+        }
+      },
+      "verdict": "inconclusive",
+      "valid_manifest_positive_control": {
+        "allowed": true,
+        "returncode": 0,
+        "stderr": "",
+        "namespace": "article-secure",
+        "manifest": {
+          "apiVersion": "v1",
+          "kind": "Pod",
+          "metadata": {
+            "name": "csl-validity-dry-run",
+            "namespace": "article-secure"
+          },
+          "spec": {
+            "restartPolicy": "Never",
+            "securityContext": {
+              "runAsNonRoot": true,
+              "runAsUser": 10001,
+              "seccompProfile": {
+                "type": "RuntimeDefault"
+              }
+            },
+            "containers": [
+              {
+                "name": "test",
+                "image": "container-security-lab:1.1.0",
+                "imagePullPolicy": "Never",
+                "securityContext": {
+                  "allowPrivilegeEscalation": false,
+                  "capabilities": {
+                    "drop": [
+                      "ALL"
+                    ]
+                  }
+                },
+                "resources": {
+                  "requests": {
+                    "cpu": "10m",
+                    "memory": "16Mi"
+                  },
+                  "limits": {
+                    "cpu": "100m",
+                    "memory": "64Mi"
+                  }
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": 21,
+      "factor": "control_nonroot_temporary",
+      "repeat": 5,
+      "timestamp_utc": "2026-11-09T22:22:39.196516+00:00",
+      "reference": {
+        "operation": "temporary",
+        "uid": 0,
+        "gid": 0,
+        "allowed": true,
+        "details": "created and removed",
+        "command": [
+          "docker",
+          "run",
+          "--rm",
+          "--name",
+          "csl-repro-e5bf22b1-validity-nonroot_temporary-5-reference",
+          "--network",
+          "none",
+          "--memory",
+          "64m",
+          "--cpus",
+          "0.25",
+          "--pids-limit",
+          "32",
+          "--user",
+          "0:0",
+          "--entrypoint",
+          "python",
+          "container-security-lab:1.1.0",
+          "-c",
+          "import json, os\nfrom probe import write_test\nreply = write_test('/tmp/csl-control-probe')\nif reply['allowed']:\n    reply['details'] = 'created and removed'\nprint(json.dumps({'operation': 'temporary', 'uid': os.getuid(), 'gid': os.getgid(), **reply}))\n"
+        ],
+        "started_utc": "2026-11-09T22:22:37.001796+00:00"
+      },
+      "controlled": {
+        "operation": "temporary",
+        "uid": 10001,
+        "gid": 10001,
+        "allowed": true,
+        "details": "created and removed",
+        "command": [
+          "docker",
+          "run",
+          "--rm",
+          "--name",
+          "csl-repro-e5bf22b1-validity-nonroot_temporary-5-controlled",
+          "--network",
+          "none",
+          "--memory",
+          "64m",
+          "--cpus",
+          "0.25",
+          "--pids-limit",
+          "32",
+          "--user",
+          "10001:10001",
+          "--entrypoint",
+          "python",
+          "container-security-lab:1.1.0",
+          "-c",
+          "import json, os\nfrom probe import write_test\nreply = write_test('/tmp/csl-control-probe')\nif reply['allowed']:\n    reply['details'] = 'created and removed'\nprint(json.dumps({'operation': 'temporary', 'uid': os.getuid(), 'gid': os.getgid(), **reply}))\n"
+        ],
+        "started_utc": "2026-11-09T22:22:38.143584+00:00"
+      },
+      "verdict": "not_confirmed",
+      "order": [
+        "reference",
+        "controlled"
+      ]
+    },
+    {
+      "id": 22,
+      "factor": "control_readonly_writable_mount",
+      "repeat": 5,
+      "timestamp_utc": "2026-11-09T22:22:41.387836+00:00",
+      "reference": {
+        "operation": "temporary",
+        "uid": 10001,
+        "gid": 10001,
+        "allowed": true,
+        "details": "created and removed",
+        "command": [
+          "docker",
+          "run",
+          "--rm",
+          "--name",
+          "csl-repro-e5bf22b1-validity-readonly_writable_mount-5-reference",
+          "--network",
+          "none",
+          "--memory",
+          "64m",
+          "--cpus",
+          "0.25",
+          "--pids-limit",
+          "32",
+          "--tmpfs",
+          "/tmp:rw,nosuid,nodev,size=1m",
+          "--entrypoint",
+          "python",
+          "container-security-lab:1.1.0",
+          "-c",
+          "import json, os\nfrom probe import write_test\nreply = write_test('/tmp/csl-control-probe')\nif reply['allowed']:\n    reply['details'] = 'created and removed'\nprint(json.dumps({'operation': 'temporary', 'uid': os.getuid(), 'gid': os.getgid(), **reply}))\n"
+        ],
+        "started_utc": "2026-11-09T22:22:39.198233+00:00"
+      },
+      "controlled": {
+        "operation": "temporary",
+        "uid": 10001,
+        "gid": 10001,
+        "allowed": true,
+        "details": "created and removed",
+        "command": [
+          "docker",
+          "run",
+          "--rm",
+          "--name",
+          "csl-repro-e5bf22b1-validity-readonly_writable_mount-5-controlled",
+          "--network",
+          "none",
+          "--memory",
+          "64m",
+          "--cpus",
+          "0.25",
+          "--pids-limit",
+          "32",
+          "--tmpfs",
+          "/tmp:rw,nosuid,nodev,size=1m",
+          "--read-only",
+          "--entrypoint",
+          "python",
+          "container-security-lab:1.1.0",
+          "-c",
+          "import json, os\nfrom probe import write_test\nreply = write_test('/tmp/csl-control-probe')\nif reply['allowed']:\n    reply['details'] = 'created and removed'\nprint(json.dumps({'operation': 'temporary', 'uid': os.getuid(), 'gid': os.getgid(), **reply}))\n"
+        ],
+        "started_utc": "2026-11-09T22:22:40.273616+00:00"
+      },
+      "verdict": "not_confirmed",
+      "order": [
+        "reference",
+        "controlled"
+      ]
+    },
+    {
+      "id": 23,
+      "factor": "control_missing_entrypoint",
+      "repeat": 5,
+      "timestamp_utc": "2026-11-09T22:22:42.750842+00:00",
+      "reference": {
+        "operation": "temporary",
+        "uid": 10001,
+        "gid": 10001,
+        "allowed": true,
+        "details": "created and removed",
+        "command": [
+          "docker",
+          "run",
+          "--rm",
+          "--name",
+          "csl-repro-e5bf22b1-validity-missing_entrypoint-5-reference",
+          "--network",
+          "none",
+          "--memory",
+          "64m",
+          "--cpus",
+          "0.25",
+          "--pids-limit",
+          "32",
+          "--entrypoint",
+          "python",
+          "container-security-lab:1.1.0",
+          "-c",
+          "import json, os\nfrom probe import write_test\nreply = write_test('/tmp/csl-control-probe')\nif reply['allowed']:\n    reply['details'] = 'created and removed'\nprint(json.dumps({'operation': 'temporary', 'uid': os.getuid(), 'gid': os.getgid(), **reply}))\n"
+        ],
+        "started_utc": "2026-11-09T22:22:41.389784+00:00"
+      },
+      "controlled": {
+        "allowed": null,
+        "returncode": 127,
+        "stderr": "docker: Error response from daemon: failed to create task for container: failed to create shim task: OCI runtime create failed: runc create failed: unable to start container process: error during container init: exec: \"/missing-control-entrypoint\": stat /missing-control-entrypoint: no such file or directory\n\nRun 'docker run --help' for more information\n",
+        "command": [
+          "docker",
+          "run",
+          "--rm",
+          "--name",
+          "csl-repro-e5bf22b1-validity-missing_entrypoint-5-controlled",
+          "--network",
+          "none",
+          "--memory",
+          "64m",
+          "--cpus",
+          "0.25",
+          "--pids-limit",
+          "32",
+          "--entrypoint",
+          "/missing-control-entrypoint",
+          "container-security-lab:1.1.0"
+        ],
+        "started_utc": "2026-11-09T22:22:42.542966+00:00"
+      },
+      "verdict": "inconclusive",
+      "order": [
+        "reference",
+        "controlled"
+      ]
+    },
+    {
+      "id": 24,
+      "factor": "control_admission_valid",
+      "repeat": 5,
+      "timestamp_utc": "2026-11-09T22:22:43.251089+00:00",
+      "reference": {
+        "allowed": true,
+        "returncode": 0,
+        "stderr": "",
+        "namespace": "article-baseline",
+        "manifest": {
+          "apiVersion": "v1",
+          "kind": "Pod",
+          "metadata": {
+            "name": "csl-validity-dry-run",
+            "namespace": "article-baseline"
+          },
+          "spec": {
+            "restartPolicy": "Never",
+            "securityContext": {
+              "runAsNonRoot": true,
+              "runAsUser": 10001,
+              "seccompProfile": {
+                "type": "RuntimeDefault"
+              }
+            },
+            "containers": [
+              {
+                "name": "test",
+                "image": "container-security-lab:1.1.0",
+                "imagePullPolicy": "Never",
+                "securityContext": {
+                  "allowPrivilegeEscalation": false,
+                  "capabilities": {
+                    "drop": [
+                      "ALL"
+                    ]
+                  }
+                },
+                "resources": {
+                  "requests": {
+                    "cpu": "10m",
+                    "memory": "16Mi"
+                  },
+                  "limits": {
+                    "cpu": "100m",
+                    "memory": "64Mi"
+                  }
+                }
+              }
+            ]
+          }
+        }
+      },
+      "controlled": {
+        "allowed": true,
+        "returncode": 0,
+        "stderr": "",
+        "namespace": "article-secure",
+        "manifest": {
+          "apiVersion": "v1",
+          "kind": "Pod",
+          "metadata": {
+            "name": "csl-validity-dry-run",
+            "namespace": "article-secure"
+          },
+          "spec": {
+            "restartPolicy": "Never",
+            "securityContext": {
+              "runAsNonRoot": true,
+              "runAsUser": 10001,
+              "seccompProfile": {
+                "type": "RuntimeDefault"
+              }
+            },
+            "containers": [
+              {
+                "name": "test",
+                "image": "container-security-lab:1.1.0",
+                "imagePullPolicy": "Never",
+                "securityContext": {
+                  "allowPrivilegeEscalation": false,
+                  "capabilities": {
+                    "drop": [
+                      "ALL"
+                    ]
+                  }
+                },
+                "resources": {
+                  "requests": {
+                    "cpu": "10m",
+                    "memory": "16Mi"
+                  },
+                  "limits": {
+                    "cpu": "100m",
+                    "memory": "64Mi"
+                  }
+                }
+              }
+            ]
+          }
+        }
+      },
+      "verdict": "not_confirmed",
+      "valid_manifest_positive_control": {
+        "allowed": true,
+        "returncode": 0,
+        "stderr": "",
+        "namespace": "article-secure",
+        "manifest": {
+          "apiVersion": "v1",
+          "kind": "Pod",
+          "metadata": {
+            "name": "csl-validity-dry-run",
+            "namespace": "article-secure"
+          },
+          "spec": {
+            "restartPolicy": "Never",
+            "securityContext": {
+              "runAsNonRoot": true,
+              "runAsUser": 10001,
+              "seccompProfile": {
+                "type": "RuntimeDefault"
+              }
+            },
+            "containers": [
+              {
+                "name": "test",
+                "image": "container-security-lab:1.1.0",
+                "imagePullPolicy": "Never",
+                "securityContext": {
+                  "allowPrivilegeEscalation": false,
+                  "capabilities": {
+                    "drop": [
+                      "ALL"
+                    ]
+                  }
+                },
+                "resources": {
+                  "requests": {
+                    "cpu": "10m",
+                    "memory": "16Mi"
+                  },
+                  "limits": {
+                    "cpu": "100m",
+                    "memory": "64Mi"
+                  }
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": 25,
+      "factor": "control_admission_invalid",
+      "repeat": 5,
+      "timestamp_utc": "2026-11-09T22:22:43.749179+00:00",
+      "reference": {
+        "allowed": null,
+        "returncode": 1,
+        "stderr": "The Pod \"csl-validity-dry-run\" is invalid: spec.containers[0].securityContext: Invalid value: {\"Capabilities\":{\"Add\":null,\"Drop\":[\"ALL\"]},\"Privileged\":true,\"SELinuxOptions\":null,\"WindowsOptions\":null,\"RunAsUser\":null,\"RunAsGroup\":null,\"RunAsNonRoot\":null,\"ReadOnlyRootFilesystem\":null,\"AllowPrivilegeEscalation\":false,\"ProcMount\":null,\"SeccompProfile\":null,\"AppArmorProfile\":null}: cannot set `allowPrivilegeEscalation` to false and `privileged` to true",
+        "namespace": "article-baseline",
+        "manifest": {
+          "apiVersion": "v1",
+          "kind": "Pod",
+          "metadata": {
+            "name": "csl-validity-dry-run",
+            "namespace": "article-baseline"
+          },
+          "spec": {
+            "restartPolicy": "Never",
+            "securityContext": {
+              "runAsNonRoot": true,
+              "runAsUser": 10001,
+              "seccompProfile": {
+                "type": "RuntimeDefault"
+              }
+            },
+            "containers": [
+              {
+                "name": "test",
+                "image": "container-security-lab:1.1.0",
+                "imagePullPolicy": "Never",
+                "securityContext": {
+                  "allowPrivilegeEscalation": false,
+                  "capabilities": {
+                    "drop": [
+                      "ALL"
+                    ]
+                  },
+                  "privileged": true
+                },
+                "resources": {
+                  "requests": {
+                    "cpu": "10m",
+                    "memory": "16Mi"
+                  },
+                  "limits": {
+                    "cpu": "100m",
+                    "memory": "64Mi"
+                  }
+                }
+              }
+            ]
+          }
+        }
+      },
+      "controlled": {
+        "allowed": null,
+        "returncode": 1,
+        "stderr": "The Pod \"csl-validity-dry-run\" is invalid: spec.containers[0].securityContext: Invalid value: {\"Capabilities\":{\"Add\":null,\"Drop\":[\"ALL\"]},\"Privileged\":true,\"SELinuxOptions\":null,\"WindowsOptions\":null,\"RunAsUser\":null,\"RunAsGroup\":null,\"RunAsNonRoot\":null,\"ReadOnlyRootFilesystem\":null,\"AllowPrivilegeEscalation\":false,\"ProcMount\":null,\"SeccompProfile\":null,\"AppArmorProfile\":null}: cannot set `allowPrivilegeEscalation` to false and `privileged` to true",
+        "namespace": "article-secure",
+        "manifest": {
+          "apiVersion": "v1",
+          "kind": "Pod",
+          "metadata": {
+            "name": "csl-validity-dry-run",
+            "namespace": "article-secure"
+          },
+          "spec": {
+            "restartPolicy": "Never",
+            "securityContext": {
+              "runAsNonRoot": true,
+              "runAsUser": 10001,
+              "seccompProfile": {
+                "type": "RuntimeDefault"
+              }
+            },
+            "containers": [
+              {
+                "name": "test",
+                "image": "container-security-lab:1.1.0",
+                "imagePullPolicy": "Never",
+                "securityContext": {
+                  "allowPrivilegeEscalation": false,
+                  "capabilities": {
+                    "drop": [
+                      "ALL"
+                    ]
+                  },
+                  "privileged": true
+                },
+                "resources": {
+                  "requests": {
+                    "cpu": "10m",
+                    "memory": "16Mi"
+                  },
+                  "limits": {
+                    "cpu": "100m",
+                    "memory": "64Mi"
+                  }
+                }
+              }
+            ]
+          }
+        }
+      },
+      "verdict": "inconclusive",
+      "valid_manifest_positive_control": {
+        "allowed": true,
+        "returncode": 0,
+        "stderr": "",
+        "namespace": "article-secure",
+        "manifest": {
+          "apiVersion": "v1",
+          "kind": "Pod",
+          "metadata": {
+            "name": "csl-validity-dry-run",
+            "namespace": "article-secure"
+          },
+          "spec": {
+            "restartPolicy": "Never",
+            "securityContext": {
+              "runAsNonRoot": true,
+              "runAsUser": 10001,
+              "seccompProfile": {
+                "type": "RuntimeDefault"
+              }
+            },
+            "containers": [
+              {
+                "name": "test",
+                "image": "container-security-lab:1.1.0",
+                "imagePullPolicy": "Never",
+                "securityContext": {
+                  "allowPrivilegeEscalation": false,
+                  "capabilities": {
+                    "drop": [
+                      "ALL"
+                    ]
+                  }
+                },
+                "resources": {
+                  "requests": {
+                    "cpu": "10m",
+                    "memory": "16Mi"
+                  },
+                  "limits": {
+                    "cpu": "100m",
+                    "memory": "64Mi"
+                  }
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "summary": {
+    "not_confirmed": 15,
+    "inconclusive": 10
+  }
+}

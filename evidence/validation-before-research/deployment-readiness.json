@@ -1,0 +1,60 @@
+{
+  "article-baseline": {
+    "ready": true,
+    "samples": [
+      {
+        "reachable": true,
+        "status": 200,
+        "payload": {
+          "notes": [],
+          "count": 0
+        }
+      },
+      {
+        "reachable": true,
+        "status": 200,
+        "payload": {
+          "notes": [],
+          "count": 0
+        }
+      },
+      {
+        "reachable": true,
+        "status": 200,
+        "payload": {
+          "notes": [],
+          "count": 0
+        }
+      }
+    ]
+  },
+  "article-secure": {
+    "ready": true,
+    "samples": [
+      {
+        "reachable": true,
+        "status": 200,
+        "payload": {
+          "notes": [],
+          "count": 0
+        }
+      },
+      {
+        "reachable": true,
+        "status": 200,
+        "payload": {
+          "notes": [],
+          "count": 0
+        }
+      },
+      {
+        "reachable": true,
+        "status": 200,
+        "payload": {
+          "notes": [],
+          "count": 0
+        }
+      }
+    ]
+  }
+}

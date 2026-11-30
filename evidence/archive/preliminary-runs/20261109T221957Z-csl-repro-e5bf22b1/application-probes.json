@@ -1,0 +1,82 @@
+{
+  "article-baseline": {
+    "before": {
+      "reachable": true,
+      "status": 200,
+      "payload": {
+        "notes": [
+          {
+            "id": 1,
+            "text": "Container security experiment"
+          }
+        ],
+        "count": 1
+      }
+    },
+    "create": {
+      "reachable": true,
+      "status": 201,
+      "payload": {
+        "id": 2,
+        "text": "Container security experiment"
+      }
+    },
+    "after": {
+      "reachable": true,
+      "status": 200,
+      "payload": {
+        "notes": [
+          {
+            "id": 1,
+            "text": "Container security experiment"
+          },
+          {
+            "id": 2,
+            "text": "Container security experiment"
+          }
+        ],
+        "count": 2
+      }
+    }
+  },
+  "article-secure": {
+    "before": {
+      "reachable": true,
+      "status": 200,
+      "payload": {
+        "notes": [
+          {
+            "id": 1,
+            "text": "Container security experiment"
+          }
+        ],
+        "count": 1
+      }
+    },
+    "create": {
+      "reachable": true,
+      "status": 201,
+      "payload": {
+        "id": 2,
+        "text": "Container security experiment"
+      }
+    },
+    "after": {
+      "reachable": true,
+      "status": 200,
+      "payload": {
+        "notes": [
+          {
+            "id": 1,
+            "text": "Container security experiment"
+          },
+          {
+            "id": 2,
+            "text": "Container security experiment"
+          }
+        ],
+        "count": 2
+      }
+    }
+  }
+}

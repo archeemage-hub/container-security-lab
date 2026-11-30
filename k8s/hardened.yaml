@@ -31,7 +31,7 @@ spec:
       serviceAccountName: notes-app
       containers:
         - name: store
-          image: "container-security-lab:1.0"
+          image: "container-security-lab:1.1.0"
           imagePullPolicy: Never
           ports:
             - containerPort: 8080
@@ -124,7 +124,7 @@ spec:
       serviceAccountName: notes-app
       containers:
         - name: gateway
-          image: "container-security-lab:1.0"
+          image: "container-security-lab:1.1.0"
           imagePullPolicy: Never
           ports:
             - containerPort: 8080

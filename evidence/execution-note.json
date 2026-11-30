@@ -1,0 +1,6 @@
+{
+  "interruption": "Outer process exited with signal 15 during the final verification, after both measurement series completed. Final verification and audit are resumed without repeating or changing the measurement series.",
+  "resumed_utc": "2026-11-09T22:28:48.758950+00:00",
+  "final_verification_and_audit": "passed",
+  "finished_utc": "2026-11-09T22:29:09.249405+00:00"
+}

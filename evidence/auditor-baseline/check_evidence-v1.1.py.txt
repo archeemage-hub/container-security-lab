@@ -1,0 +1,61 @@
+"""Recompute the research summary; reject incomplete or internally inconsistent evidence."""
+import hashlib
+import json
+from collections import Counter
+from pathlib import Path
+
+from research_lib import paired_verdict
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def audit(document):
+    metadata = document["metadata"]
+    rows = document["pairs"]
+    if metadata.get("completed") is not True:
+        raise ValueError("The measurement run did not complete.")
+    repeats = metadata["repeats"]
+    if type(repeats) is not int or not 1 <= repeats <= 20:
+        raise ValueError("Invalid repeat count.")
+    expected_factors = {
+        "docker_non_root", "docker_read_only_rootfs", "docker_drop_capabilities",
+        "docker_no_new_privileges", "docker_seccomp_custom"}
+    if not metadata.get("docker_only"):
+        expected_factors.update({"admission_host_pid", "admission_root_uid",
+            "admission_privilege_escalation", "admission_added_capability",
+            "admission_unconfined_seccomp", "admission_host_network",
+            "network_policy_set", "rbac_secret_list"})
+    seen = set()
+    for index, row in enumerate(rows, 1):
+        if row["id"] != index:
+            raise ValueError("Research row IDs must be consecutive.")
+        key = (row["factor"], row["repeat"])
+        if key in seen:
+            raise ValueError("Duplicate factor/repeat measurement.")
+        seen.add(key)
+        for condition in ("reference", "controlled"):
+            value = row[condition]["allowed"]
+            if value is not None and type(value) is not bool:
+                raise ValueError("A measurement must be true, false, or null.")
+        actual = paired_verdict(row["reference"]["allowed"], row["controlled"]["allowed"])
+        if row["verdict"] != actual:
+            raise ValueError("A verdict disagrees with its source observations.")
+    expected = {(factor, repeat) for factor in expected_factors for repeat in range(1, repeats + 1)}
+    if seen != expected:
+        raise ValueError("Missing or unexpected factor/repeat measurements.")
+    summary = dict(Counter(row["verdict"] for row in rows))
+    if document["summary"] != summary:
+        raise ValueError("Summary does not match the measurements.")
+    return summary
+
+
+if __name__ == "__main__":
+    document = json.loads((ROOT / "evidence/research/results.json").read_text())
+    summary = audit(document)
+    for source, field in [("experiments/PROTOCOL.md", "protocol_sha256"),
+                          ("scripts/research.py", "research_script_sha256")]:
+        digest = hashlib.sha256((ROOT / source).read_bytes()).hexdigest()
+        if digest != document["metadata"][field]:
+            raise SystemExit("Evidence refers to a different revision of " + source)
+    print(json.dumps({"pairs": len(document["pairs"]), "summary": summary,
+                      "protocol_and_runner_hashes_match": True}, ensure_ascii=False))

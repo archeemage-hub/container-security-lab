@@ -1,13 +1,26 @@
+import argparse
 import datetime
 import json
 import platform
 import sqlite3
 import tarfile
+import tempfile
 import time
-from deploy import ROOT, kube, run
+from contextlib import closing
+from pathlib import Path
+from deploy import ROOT, PREFIX, CLUSTER, APP_IMAGE, kube, run
 
-EVIDENCE = ROOT / "evidence"
 RESULTS = []
+APPLICATION_PROBES = {}
+
+
+def output_directory(root, requested=None):
+    if requested is not None:
+        requested.mkdir(parents=True, exist_ok=True)
+        return requested
+    parent = root / ".runtime" / "verification"
+    parent.mkdir(parents=True, exist_ok=True)
+    return Path(tempfile.mkdtemp(prefix="run-", dir=parent))
 
 
 def record(name, passed, actual, expected, environment):
@@ -43,9 +56,9 @@ def network_probe(ns, url, allowed):
 
 
 def image_scan(token):
-    name = "csl-image-scan"
+    name = PREFIX + "-image-scan"
     archive = ROOT / ".runtime/image-rootfs.tar"
-    run(["docker", "create", "--name", name, "container-security-lab:1.0"], capture=True)
+    run(["docker", "create", "--name", name, APP_IMAGE], capture=True)
     try:
         run(["docker", "export", name, "-o", str(archive)])
         found = False
@@ -70,17 +83,17 @@ def image_scan(token):
 
 
 def encryption_check(token):
-    destination = ROOT / ".runtime/database-copy"
-    destination.mkdir(mode=0o700, exist_ok=True)
-    run(["docker", "pause", "csl-k3s"], capture=True)
-    try:
-        run(["docker", "cp", "csl-k3s:/var/lib/rancher/k3s/server/db/.", str(destination)], capture=True)
-    finally:
-        run(["docker", "unpause", "csl-k3s"], capture=True)
-    with sqlite3.connect(destination / "state.db") as db:
-        row = db.execute("SELECT value FROM kine WHERE name = ? ORDER BY id DESC LIMIT 1",
-                         ("/registry/secrets/article-secure/backend-token",)).fetchone()
-    raw = bytes(row[0]) if row else b""
+    with tempfile.TemporaryDirectory(prefix="database-copy-", dir=ROOT / ".runtime") as directory:
+        destination = Path(directory)
+        run(["docker", "pause", CLUSTER], capture=True)
+        try:
+            run(["docker", "cp", CLUSTER + ":/var/lib/rancher/k3s/server/db/.", str(destination)], capture=True)
+        finally:
+            run(["docker", "unpause", CLUSTER], capture=True)
+        with closing(sqlite3.connect(destination / "state.db")) as db:
+            row = db.execute("SELECT value FROM kine WHERE name = ? ORDER BY id DESC LIMIT 1",
+                             ("/registry/secrets/article-secure/backend-token",)).fetchone()
+        raw = bytes(row[0]) if row else b""
     prefix = b"k8s:enc:aescbc:v1:"
     return {"record_found": bool(row), "encrypted_prefix": raw.startswith(prefix),
             "token_in_stored_value": token in raw,
@@ -88,10 +101,15 @@ def encryption_check(token):
 
 
 if __name__ == "__main__":
-    EVIDENCE.mkdir(exist_ok=True)
+    parser = argparse.ArgumentParser(description="Verify the running lab and save a new set of results.")
+    parser.add_argument("--output-dir", type=Path,
+                        help="destination for results (default: a new directory under .runtime/verification)")
+    args = parser.parse_args()
     token = (ROOT / ".runtime/backend-token").read_bytes().strip()
+    evidence = output_directory(ROOT, args.output_dir)
+    print("Writing verification results to", evidence, flush=True)
     snapshots = {"docker": {}, "kubernetes": {}}
-    for profile, prefix in (("baseline", "csl-baseline"), ("hardened", "csl-hardened")):
+    for profile, prefix in (("baseline", PREFIX + "-baseline"), ("hardened", PREFIX + "-hardened")):
         env = "Docker " + profile
         store = prefix + "-store-1"
         state = docker_json(store, "/app/probe.py")
@@ -136,6 +154,7 @@ if __name__ == "__main__":
         record("Unrelated Pod to backend", outsider.get("reachable") == (profile == "baseline"), outsider,
                "blocked" if profile == "hardened" else "reachable", env)
         api = kube_json(ns, "reader", "/app/probe.py", "--notes", "http://gateway:8080/notes")
+        APPLICATION_PROBES[ns] = api
         good = valid_api(api)
         record("Allowed reader to gateway to backend", good, {"get_before": api["before"].get("status"),
                "post": api["create"].get("status"), "get_after": api["after"].get("status")}, "200/201/200", env)
@@ -147,7 +166,7 @@ if __name__ == "__main__":
             record("RBAC " + service_account + " lists " + resource, actual == ("yes" if allowed else "no"), actual,
                    "yes" if allowed else "no", "Kubernetes hardened")
     invalid = {"apiVersion": "v1", "kind": "Pod", "metadata": {"name": "rejected-privileged", "namespace": "article-secure"},
-               "spec": {"containers": [{"name": "test", "image": "container-security-lab:1.0", "imagePullPolicy": "Never",
+               "spec": {"containers": [{"name": "test", "image": APP_IMAGE, "imagePullPolicy": "Never",
                                         "securityContext": {"privileged": True, "runAsUser": 0}}]}}
     admission = kube("create", "--dry-run=server", "-f", "-", input=json.dumps(invalid), check=False, capture=True)
     rejected = admission.returncode != 0 and "violates PodSecurity" in admission.stderr
@@ -155,22 +174,25 @@ if __name__ == "__main__":
     encryption = encryption_check(token)
     record("Secret encrypted in cluster datastore", encryption["record_found"] and encryption["encrypted_prefix"] and not encryption["token_in_stored_value"],
            encryption, "AES-CBC prefix, no plaintext token", "Kubernetes hardened")
-    status = run(["docker", "exec", "csl-k3s", "/bin/k3s", "secrets-encrypt", "status"], capture=True).stdout
-    (EVIDENCE / "encryption-status.txt").write_text(status)
-    (EVIDENCE / "admission-rejection.txt").write_text(admission.stderr)
-    logs = "\n".join(run(["docker", "logs", "csl-hardened-" + role + "-1"], capture=True).stdout for role in ("gateway", "store"))
+    status = run(["docker", "exec", CLUSTER, "/bin/k3s", "secrets-encrypt", "status"], capture=True).stdout
+    (evidence / "encryption-status.txt").write_text(status)
+    (evidence / "admission-rejection.txt").write_text(admission.stderr)
+    logs = "\n".join(run(["docker", "logs", PREFIX + "-hardened-" + role + "-1"], capture=True).stdout for role in ("gateway", "store"))
     record("Structured logs contain no runtime token", token.decode() not in logs and '"status": 201' in logs, "logs scanned", "token absent and POST recorded", "Logging")
-    (EVIDENCE / "application-logs.jsonl").write_text(logs)
+    (evidence / "application-logs.jsonl").write_text(logs)
+    node_info = json.loads(kube("get", "nodes", "-o", "json", capture=True).stdout)["items"][0]["status"]["nodeInfo"]
+    environment_fields = ("architecture", "operatingSystem", "kernelVersion", "osImage",
+                          "containerRuntimeVersion", "kubeProxyVersion", "kubeletVersion")
     metadata = {"timestamp_utc": datetime.datetime.now(datetime.timezone.utc).isoformat(),
                 "kernel": platform.release(),
                 "docker": json.loads(run(["docker", "version", "--format", "{{json .}}"], capture=True).stdout),
                 "kubernetes": json.loads(kube("version", "-o", "json", capture=True).stdout),
-                "node": json.loads(kube("get", "nodes", "-o", "json", capture=True).stdout)["items"][0]["status"]["nodeInfo"],
-                "app_image": json.loads(run(["docker", "image", "inspect", "container-security-lab:1.0"], capture=True).stdout)[0]["Id"],
+                "node": {field: node_info[field] for field in environment_fields if field in node_info},
+                "app_image": json.loads(run(["docker", "image", "inspect", APP_IMAGE], capture=True).stdout)[0]["Id"],
                 "cluster_image": json.loads(run(["docker", "image", "inspect", "rancher/k3s:v1.37.1-k3s1"], capture=True).stdout)[0]["RepoDigests"],
                 "secret_contents_recorded": False}
     docker_ids = {name: run(["docker", "inspect", name, "--format", "{{.Image}}"], capture=True).stdout.strip()
-                  for name in ("csl-baseline-store-1", "csl-baseline-gateway-1", "csl-hardened-store-1", "csl-hardened-gateway-1")}
+                  for name in tuple(PREFIX + "-" + suffix for suffix in ("baseline-store-1", "baseline-gateway-1", "hardened-store-1", "hardened-gateway-1"))}
     kube_ids = {}
     for ns in ("article-baseline", "article-secure"):
         pods = json.loads(kube("get", "pods", "-n", ns, "-o", "json", capture=True).stdout)["items"]
@@ -181,8 +203,9 @@ if __name__ == "__main__":
     assert len(set(kube_ids.values())) == 1, "Kubernetes variants and diagnostic Pods must use identical images."
     metadata["running_image_ids"] = {"docker": docker_ids, "kubernetes": kube_ids}
     summary = {"passed": sum(r["passed"] for r in RESULTS), "total": len(RESULTS), "checks": RESULTS}
-    (EVIDENCE / "checks.json").write_text(json.dumps(summary, ensure_ascii=False, indent=2))
-    (EVIDENCE / "runtime-snapshots.json").write_text(json.dumps(snapshots, ensure_ascii=False, indent=2))
-    (EVIDENCE / "environment.json").write_text(json.dumps(metadata, ensure_ascii=False, indent=2))
+    (evidence / "checks.json").write_text(json.dumps(summary, ensure_ascii=False, indent=2))
+    (evidence / "application-probes.json").write_text(json.dumps(APPLICATION_PROBES, ensure_ascii=False, indent=2))
+    (evidence / "runtime-snapshots.json").write_text(json.dumps(snapshots, ensure_ascii=False, indent=2))
+    (evidence / "environment.json").write_text(json.dumps(metadata, ensure_ascii=False, indent=2))
     print("Passed", summary["passed"], "of", summary["total"], "checks.")
     raise SystemExit(0 if all(r["passed"] for r in RESULTS) else 1)

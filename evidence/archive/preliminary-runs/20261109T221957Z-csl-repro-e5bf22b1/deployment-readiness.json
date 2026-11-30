@@ -1,0 +1,65 @@
+{
+  "article-baseline": {
+    "ready": true,
+    "samples": [
+      {
+        "reachable": false,
+        "error_type": "URLError",
+        "error": "<urlopen error [Errno -3] Temporary failure in name resolution>"
+      },
+      {
+        "reachable": true,
+        "status": 200,
+        "payload": {
+          "notes": [],
+          "count": 0
+        }
+      },
+      {
+        "reachable": true,
+        "status": 200,
+        "payload": {
+          "notes": [],
+          "count": 0
+        }
+      },
+      {
+        "reachable": true,
+        "status": 200,
+        "payload": {
+          "notes": [],
+          "count": 0
+        }
+      }
+    ]
+  },
+  "article-secure": {
+    "ready": true,
+    "samples": [
+      {
+        "reachable": true,
+        "status": 200,
+        "payload": {
+          "notes": [],
+          "count": 0
+        }
+      },
+      {
+        "reachable": true,
+        "status": 200,
+        "payload": {
+          "notes": [],
+          "count": 0
+        }
+      },
+      {
+        "reachable": true,
+        "status": 200,
+        "payload": {
+          "notes": [],
+          "count": 0
+        }
+      }
+    ]
+  }
+}
